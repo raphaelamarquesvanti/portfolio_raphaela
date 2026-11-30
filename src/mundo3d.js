@@ -11,7 +11,7 @@
 import {
   WebGLRenderer, Scene, Color, FogExp2, PerspectiveCamera, HemisphereLight, DirectionalLight,
   PointLight, Group, Mesh, MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, SphereGeometry, CapsuleGeometry,
-  CylinderGeometry, ConeGeometry, OctahedronGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
+  CylinderGeometry, ConeGeometry, OctahedronGeometry, Shape, ExtrudeGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
   RingGeometry, BoxGeometry, BufferGeometry, Float32BufferAttribute, Points, PointsMaterial,
   CanvasTexture, TextureLoader, SRGBColorSpace, AdditiveBlending, DoubleSide, Raycaster, Vector2,
   Vector3, GridHelper, InstancedMesh, Object3D, MathUtils, Shape, Path, ExtrudeGeometry
@@ -337,21 +337,51 @@ function criarMundo() {
   const cabeca = new Group(); cabeca.position.y = 1.52; corpoBot.add(cabeca);
   const cranio = new Mesh(new SphereGeometry(0.56, 28, 20), branco); cranio.scale.set(1.18, 0.92, 1); cabeca.add(cranio);
   const visor = new Mesh(new SphereGeometry(0.5, 28, 20), vidro); visor.scale.set(1.08, 0.72, 0.62); visor.position.z = 0.33; cabeca.add(visor);
+  // coração (forma reaproveitada na antena, nas mãos e nos pés)
+  const formaCoracao = new Shape();
+  formaCoracao.moveTo(0, -0.5);
+  formaCoracao.bezierCurveTo(-0.12, -0.36, -0.52, -0.12, -0.5, 0.16);
+  formaCoracao.bezierCurveTo(-0.48, 0.46, -0.12, 0.52, 0, 0.26);
+  formaCoracao.bezierCurveTo(0.12, 0.52, 0.48, 0.46, 0.5, 0.16);
+  formaCoracao.bezierCurveTo(0.52, -0.12, 0.12, -0.36, 0, -0.5);
+  const geoCoracao = new ExtrudeGeometry(formaCoracao, { depth: 0.18, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3, curveSegments: 14 });
+  geoCoracao.center();
+  const laserMat = new MeshBasicMaterial({ color: 0xff4fa3, toneMapped: false });
+  const auraMat = new MeshBasicMaterial({ color: 0xff8cc6, transparent: true, opacity: 0.35, blending: AdditiveBlending, depthWrite: false, toneMapped: false });
+  function coracaoLaser(tam) {
+    const g = new Group();
+    const nucleo = new Mesh(geoCoracao, laserMat); nucleo.scale.setScalar(tam); g.add(nucleo);
+    const aura = new Mesh(geoCoracao, auraMat); aura.scale.set(tam * 1.35, tam * 1.35, tam * 0.6); g.add(aura);
+    g.userData.aura = aura; return g;
+  }
+
+  // olhos de pixel em forma de coração
+  const PIXELS = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
+  const px = 0.042, geoPixel = new PlaneGeometry(px * 0.8, px * 0.8), tmp3 = new Object3D();
+  const nPix = PIXELS.join("").split("").filter((c) => c === "1").length;
   const olhos = [];
   for (const x of [-0.19, 0.19]) {
-    const o = new Mesh(new CapsuleGeometry(0.075, 0.13, 4, 12), olhoMat); o.position.set(x, 0.02, 0.64); cabeca.add(o); olhos.push(o);
+    const o = new InstancedMesh(geoPixel, olhoMat, nPix); let k = 0;
+    PIXELS.forEach((linha, r) => [...linha].forEach((c, col) => {
+      if (c !== "1") return;
+      tmp3.position.set((col - 3) * px, (2.5 - r) * px, 0); tmp3.updateMatrix(); o.setMatrixAt(k++, tmp3.matrix);
+    }));
+    o.position.set(x, 0.03, 0.655); cabeca.add(o); olhos.push(o);
   }
   for (const x of [-0.66, 0.66]) {                         // "orelhas" rosa
     const f = new Mesh(new CylinderGeometry(0.16, 0.16, 0.12, 20), rosaMat); f.rotation.z = Math.PI / 2; f.position.x = x; cabeca.add(f);
   }
   const antena = new Mesh(new CylinderGeometry(0.025, 0.025, 0.42, 8), rosaMat); antena.position.set(0.18, 0.62, 0); antena.rotation.z = -0.25; cabeca.add(antena);
-  const estrela = new Mesh(new OctahedronGeometry(0.11), new MeshBasicMaterial({ color: COR.amarelo, toneMapped: false }));
-  estrela.position.set(0.24, 0.86, 0); cabeca.add(estrela);
+  const estrela = coracaoLaser(0.24);                       // ponta da antena: coração
+  estrela.position.set(0.24, 0.88, 0); cabeca.add(estrela);
   function membro(comp, x, y, pe) {
     const pivo = new Group(); pivo.position.set(x, y, 0); pivo.userData.y0 = y;
     const m = new Mesh(new CapsuleGeometry(0.12, comp, 4, 10), branco); m.position.y = -comp / 2 - 0.05; pivo.add(m);
-    const ponta = new Mesh(new SphereGeometry(0.15, 14, 10), rosaMat); ponta.position.y = -comp - 0.14; pivo.add(ponta);
-    if (pe) { ponta.scale.set(1.05, 0.72, 1.45); ponta.position.z = 0.06; }   // bota
+    const punho = new Mesh(new CylinderGeometry(0.13, 0.11, 0.08, 16), rosaMat); punho.position.y = -comp - 0.06; pivo.add(punho);
+    const ponta = coracaoLaser(pe ? 0.34 : 0.27);             // mãos e pés: coração de laser rosa
+    if (pe) { ponta.rotation.x = -Math.PI / 2; ponta.position.set(0, -comp - 0.16, 0.05); }
+    else { ponta.position.y = -comp - 0.2; }
+    pivo.add(ponta);
     corpoBot.add(pivo); return pivo;
   }
   const bracoE = membro(0.3, -0.5, 1.0), bracoD = membro(0.3, 0.5, 1.0);
@@ -638,6 +668,7 @@ function criarMundo() {
     sombra.material.opacity = Math.max(0.08, 0.45 - alt * 0.04);
     luzBot.position.set(bot.position.x, bot.position.y + 2, bot.position.z + 1.5);
     estrela.rotation.y += dt * 3;
+    auraMat.opacity = 0.28 + 0.14 * Math.sin(performance.now() * 0.006);   // laser pulsando
 
     // poeira e faíscas
     if (poeira.material.opacity > 0) { poeira.scale.multiplyScalar(1 + dt * 5); poeira.material.opacity = Math.max(0, poeira.material.opacity - dt * 1.6); }
