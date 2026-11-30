@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapha Vanti · Links</title>
+  <meta name="description" content="Todos os links da Rapha Vanti: portfólio de sistemas, Play of Language e Gerador de Link.">
+  <meta name="theme-color" content="#ce3073">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/yellowtail-400.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face { font-family: "Unbounded"; src: url(assets/fonts/unbounded-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Unbounded"; src: url(assets/fonts/unbounded-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url(assets/fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Yellowtail"; src: url(assets/fonts/yellowtail-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url(assets/fonts/jetbrains-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+
+    :root {
+      --grafite: #332d2d; --rosa: #ce3073; --rosa-claro: #d97eb9; --off: #f8f7f3;
+      --amarelo: #fffea3; --vinho: #6a0e07; --bege: #e8d9bc;
+      --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+      --f-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --f-script: "Yellowtail", "Segoe Script", cursive;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--grafite);
+      font: 400 1rem/1.55 var(--f-texto); -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(60rem 40rem at 110% -10%, rgba(217, 126, 185, .55), transparent 60%),
+        radial-gradient(50rem 36rem at -20% 110%, rgba(206, 48, 115, .35), transparent 60%),
+        radial-gradient(40rem 30rem at 50% 45%, rgba(255, 254, 163, .45), transparent 70%),
+        var(--bege);
+      background-attachment: fixed;
+      overflow-x: clip;
+    }
+    /* textura: retícula + granulado, como nas artes */
+    body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+    body::before { background-image: radial-gradient(rgba(106, 14, 7, .16) 1px, transparent 1.3px); background-size: 7px 7px; mask-image: linear-gradient(160deg, #000 0%, transparent 55%); -webkit-mask-image: linear-gradient(160deg, #000 0%, transparent 55%); }
+    body::after { opacity: .35; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--rosa); outline-offset: 4px; border-radius: 10px; }
+
+    /* palavras gigantes ao fundo */
+    .palavra { position: fixed; z-index: 0; pointer-events: none; font: 400 clamp(7rem, 22vw, 16rem)/1 var(--f-script); color: rgba(206, 48, 115, .14); white-space: nowrap; }
+    .palavra--1 { top: -2rem; right: -3rem; transform: rotate(-8deg); }
+    .palavra--2 { bottom: -3rem; left: -3rem; transform: rotate(-6deg); color: rgba(106, 14, 7, .1); }
+
+    .pagina { position: relative; z-index: 1; width: min(560px, 100% - 2rem); margin: 0 auto; padding: 3rem 0 2.5rem; }
+
+    /* topo: foto polaroid + logo */
+    .perfil { position: relative; display: grid; justify-items: center; text-align: center; }
+    .polaroid { position: relative; width: 168px; margin: 0; padding: .55rem .55rem 2rem; background: #fff; transform: rotate(-4deg); box-shadow: 0 18px 40px rgba(51, 45, 45, .28); }
+    .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; }
+    .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: .35rem; font: 400 1.25rem/1 var(--f-script); color: var(--grafite); }
+    .fita { position: absolute; left: 50%; top: -13px; width: 46%; height: 26px; background: rgba(255, 254, 163, .82); box-shadow: 0 2px 6px rgba(51, 45, 45, .15); transform: translateX(-50%) rotate(3deg); }
+    .flor { position: absolute; width: 74px; height: 74px; }
+    .flor--a { left: calc(50% - 150px); top: 1.2rem; transform: rotate(-12deg); }
+    .flor--b { right: calc(50% - 150px); top: 9rem; width: 56px; height: 56px; transform: rotate(20deg); }
+    .estrela { position: absolute; width: 30px; height: 30px; right: calc(50% - 115px); top: -.6rem; }
+
+    .logo { width: min(300px, 80%); margin: 1.6rem auto .5rem; }
+    .sub { margin: 0; font: 400 .72rem/1.5 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--vinho); }
+    .titulo { margin: 1.4rem 0 .4rem; font: 800 clamp(1.5rem, 6vw, 2.1rem)/1.08 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; }
+    .titulo .script { display: block; margin-top: .2rem; font: 400 1.35em/1 var(--f-script); text-transform: none; color: var(--rosa); letter-spacing: 0; }
+    .texto { max-width: 28rem; margin: 0 auto; color: #5a4b4b; }
+
+    .icones { display: flex; justify-content: center; gap: .7rem; margin: 1.4rem 0 .4rem; color: var(--rosa); }
+    .icones svg { width: 14px; height: 14px; }
+
+    /* links */
+    .links { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 1.15rem; }
+    .link {
+      position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
+      padding: 1.05rem 1.1rem 1.05rem 1rem; border-radius: 18px; text-decoration: none;
+      background: rgba(248, 247, 243, .82); border: 1.5px solid rgba(51, 45, 45, .12);
+      box-shadow: 0 10px 26px rgba(106, 14, 7, .12); backdrop-filter: blur(6px);
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+    }
+    .link::before { content: ""; position: absolute; top: -11px; left: 1.4rem; width: 64px; height: 22px; background: rgba(255, 254, 163, .85); transform: rotate(-5deg); box-shadow: 0 2px 5px rgba(51, 45, 45, .12); }
+    .links li:nth-child(2) .link::before { left: auto; right: 1.6rem; transform: rotate(4deg); }
+    .links li:nth-child(3) .link::before { left: 45%; transform: rotate(-2deg); }
+    .link:hover { transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 16px 34px rgba(206, 48, 115, .25); background: #fff; }
+    .link__num { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; font: 800 1rem/1 var(--f-display); color: var(--off); background: var(--rosa); }
+    .links li:nth-child(2) .link__num { background: var(--vinho); }
+    .links li:nth-child(3) .link__num { background: var(--rosa-claro); color: var(--grafite); }
+    .link__tipo { display: block; font: 400 .66rem/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--rosa); }
+    .link__nome { display: block; margin: .3rem 0 .2rem; font: 800 1.02rem/1.15 var(--f-display); text-transform: uppercase; }
+    .link__desc { display: block; font-size: .9rem; line-height: 1.4; color: #5a4b4b; }
+    .link__seta { font: 800 1.2rem/1 var(--f-display); color: var(--rosa); transition: transform .35s var(--ease); }
+    .link:hover .link__seta { transform: translate(3px, -3px); }
+
+    /* chamada */
+    .chamada { position: relative; margin: 2.2rem 0 0; padding: 1.6rem 1.4rem; border-radius: 22px; text-align: center; color: var(--off); background: linear-gradient(135deg, var(--rosa), var(--vinho)); box-shadow: 0 18px 40px rgba(106, 14, 7, .3); overflow: hidden; }
+    .chamada::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(248, 247, 243, .22) 1px, transparent 1.3px); background-size: 7px 7px; mask-image: linear-gradient(200deg, #000, transparent 60%); -webkit-mask-image: linear-gradient(200deg, #000, transparent 60%); pointer-events: none; }
+    .chamada h2 { margin: 0 0 .4rem; font: 400 2rem/1.05 var(--f-script); }
+    .chamada p { margin: 0 auto 1.1rem; max-width: 24rem; font-size: .95rem; opacity: .92; }
+    .botao { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: .5rem; padding: .95rem 1.5rem; border-radius: 999px; text-decoration: none; font: 700 .78rem/1 var(--f-display); letter-spacing: .06em; text-transform: uppercase; color: var(--grafite); background: var(--amarelo); box-shadow: 0 8px 20px rgba(51, 45, 45, .25); transition: transform .3s var(--ease); }
+    .botao:hover { transform: translateY(-2px) scale(1.02); }
+
+    .rodape { margin-top: 2.2rem; text-align: center; font: 400 .7rem/1.6 var(--f-mono); letter-spacing: .08em; color: #6d5d5d; }
+    .rodape a { color: var(--rosa); }
+
+    /* entrada suave */
+    @media (prefers-reduced-motion: no-preference) {
+      .perfil, .links li, .chamada { animation: sobe .7s var(--ease) both; }
+      .links li:nth-child(1) { animation-delay: .12s; } .links li:nth-child(2) { animation-delay: .2s; } .links li:nth-child(3) { animation-delay: .28s; }
+      .chamada { animation-delay: .36s; }
+      .flor--a { animation: gira 18s linear infinite; }
+      @keyframes sobe { from { opacity: 0; transform: translateY(16px); } }
+      @keyframes gira { to { transform: rotate(348deg); } }
+    }
+    @media (max-width: 420px) {
+      .link { grid-template-columns: auto 1fr; }
+      .link__seta { display: none; }
+      .flor--a { left: .2rem; } .flor--b { right: .2rem; }
+    }
+  </style>
+  <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/portfolio_raphaela"></script>
+</head>
+<body>
+  <span class="palavra palavra--1" aria-hidden="true">dados</span>
+  <span class="palavra palavra--2" aria-hidden="true">designer</span>
+
+  <main class="pagina">
+    <header class="perfil">
+      <svg class="flor flor--a" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#6a0e07" opacity=".9"><ellipse rx="22" ry="10" cx="24" transform="rotate(0)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g><g fill="none" stroke="#fffea3" stroke-width="2.2" transform="translate(3 -3) rotate(15)"><ellipse rx="22" ry="10" cx="24"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g></svg>
+      <svg class="flor flor--b" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#d97eb9"><ellipse rx="22" ry="10" cx="24"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g><g fill="none" stroke="#6a0e07" stroke-width="2" transform="translate(3 -3) rotate(15)"><ellipse rx="22" ry="10" cx="24"/><ellipse rx="22" ry="10" cx="24" transform="rotate(60)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(120)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(180)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(240)"/><ellipse rx="22" ry="10" cx="24" transform="rotate(300)"/></g></svg>
+      <svg class="estrela" viewBox="-50 -50 100 100" aria-hidden="true"><path fill="#ce3073" d="M0-48 9-15 40-28 18 0 40 28 9 15 0 48-9 15-40 28-18 0-40-28-9-15Z"/></svg>
+
+      <figure class="polaroid">
+        <span class="fita" aria-hidden="true"></span>
+        <img src="assets/brand/polaroid-3.webp" alt="Raphaela Vanti" width="900" height="1125">
+        <figcaption>oi, eu sou a Rapha ✦</figcaption>
+      </figure>
+
+      <img class="logo" src="assets/brand/logo-rosa.png" alt="Raphaela Vanti" width="520" height="131">
+      <p class="sub">desenvolvedora full stack · engenheira de dados</p>
+      <h1 class="titulo">Sistemas que funcionam <span class="script">e ficam bonitos</span></h1>
+      <p class="texto">Crio sites, plataformas e sistemas sob medida, com segurança e cuidado com os seus dados. Escolhe por onde começar:</p>
+      <div class="icones" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21 3.5 12.6A5 5 0 0 1 12 6a5 5 0 0 1 8.5 6.6Z"/></svg>
+        <svg viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="7"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18l-9 16Z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21 3.5 12.6A5 5 0 0 1 12 6a5 5 0 0 1 8.5 6.6Z"/></svg>
+        <svg viewBox="0 0 24 24"><circle fill="currentColor" cx="12" cy="12" r="7"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 4h18l-9 16Z"/></svg>
+      </div>
+    </header>
+
+    <ul class="links">
+      <li>
+        <a class="link" href="https://dev.raphavanti.com.br/">
+          <span class="link__num" aria-hidden="true">01</span>
+          <span><span class="link__tipo">site · portfólio</span><span class="link__nome">Rapha Vanti Dev</span><span class="link__desc">Meus sistemas reais, SaaS e como eu construo cada projeto.</span></span>
+          <span class="link__seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://www.playoflanguage.com.br/" target="_blank" rel="noopener">
+          <span class="link__num" aria-hidden="true">02</span>
+          <span><span class="link__tipo">site · educação</span><span class="link__nome">Play of Language</span><span class="link__desc">Jogos para treinar idiomas sozinho, com amigos ou em sala de aula.</span></span>
+          <span class="link__seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="link" href="https://geralink.raphavanti.com.br/" target="_blank" rel="noopener">
+          <span class="link__num" aria-hidden="true">03</span>
+          <span><span class="link__tipo">sistema · ferramenta</span><span class="link__nome">Gerador de Link</span><span class="link__desc">Crie link de WhatsApp e QR Code em segundos.</span></span>
+          <span class="link__seta" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+
+    <section class="chamada" aria-labelledby="chamada-titulo">
+      <h2 id="chamada-titulo">Quer um sistema assim?</h2>
+      <p>Me conta o que você precisa e a gente cria junto.</p>
+      <a class="botao" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vim%20pela%20sua%20p%C3%A1gina%20de%20links%20e%20quero%20conversar%20sobre%20um%20sistema." target="_blank" rel="noopener">Falar no WhatsApp ↗</a>
+    </section>
+
+    <footer class="rodape">
+      <p>© <span id="ano">2026</span> Rapha Vanti · <a href="https://dev.raphavanti.com.br/">dev.raphavanti.com.br</a><br>sem cookies de rastreio · LGPD</p>
+    </footer>
+  </main>
+  <script>document.getElementById("ano").textContent = new Date().getFullYear();</script>
+</body>
+</html>
