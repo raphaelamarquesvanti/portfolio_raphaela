@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaaS · Rapha Vanti</title>
+  <meta name="description" content="Sistemas por assinatura da Rapha Vanti: planos mensal, trimestral e anual. Os que estão em construção aparecem como em breve.">
+  <meta name="theme-color" content="#1a1416">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/mundo.css">
+  <link rel="modulepreload" href="js/mundo3d.js">
+</head>
+<body class="pagina-mundo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="fundo" aria-hidden="true">
+    <div class="fundo__aurora"></div>
+    <div class="fundo__grid"></div>
+    <div class="fundo__ruido"></div>
+  </div>
+  <canvas class="mundo__canvas" id="mundo-canvas" data-logo="assets/brand/logo-rosa-claro.png" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ponto"></span><span class="cursor__anel"></span></div>
+
+  <!-- ============ MENU ============ -->
+  <header class="topo" id="topo">
+    <a class="topo__logo" href="index.html" aria-label="Rapha Vanti, página inicial">
+      <img src="assets/brand/logo-rosa-claro.png" alt="Raphaela Vanti" width="156" height="39">
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="saas.html" aria-current="page">SaaS</a>
+      <a href="index.html#sobre">Sobre</a>
+    </nav>
+    <div class="topo__acoes">
+      <button class="botao botao--mini" type="button" id="reduzir" aria-pressed="false" title="Reduzir efeitos (desliga o 3D)">
+        <span aria-hidden="true">◐</span><span class="sr">Reduzir efeitos</span>
+      </button>
+      <a class="botao botao--neon botao--mini magnetico" href="index.html#contato">Contratar</a>
+    </div>
+  </header>
+
+  <aside class="hud" aria-label="Atalhos dos sistemas">
+    <p class="hud__medidor">PROFUNDIDADE <b id="medidor-valor">000</b> m</p>
+    <ul class="hud__pontos">
+      <li><button class="hud__ponto" type="button" aria-label="Ir para Fechôu Morada"></button></li>
+      <li><button class="hud__ponto" type="button" aria-label="Ir para Sistema sob medida"></button></li>
+    </ul>
+  </aside>
+
+  <main id="conteudo" class="trilha">
+
+    <section class="trecho mundo__intro" data-trecho aria-labelledby="t-saas">
+      <div class="mundo__intro-texto">
+        <p class="rotulo"><span class="pisca">▍</span> // SaaS · sistemas para você</p>
+        <h1 id="t-saas" class="mundo__titulo">SaaS <span class="script">sistemas por assinatura</span></h1>
+        <p>Sistemas prontos para usar, com plano mensal, trimestral ou anual. Os que ainda estão em construção aparecem como “em breve”. Role para entrar.</p>
+        <p class="dica-rolar" aria-hidden="true"><i></i> role para entrar</p>
+      </div>
+    </section>
+
+    <!-- ===== Estação 1 ===== -->
+    <section class="trecho estacao" data-trecho data-lado="dir" data-cor="#d97eb9"
+      data-titulo="Fechôu Morada" data-subtitulo="CRM para imobiliárias" data-status="em breve" data-rotulo="// 01 · SaaS"
+      aria-labelledby="t-s1">
+      <article class="estacao__card revela" style="--cor:#d97eb9">
+        <p class="estacao__num">01 · IMOBILIÁRIO</p>
+        <h2 id="t-s1" class="estacao__titulo">Fechôu Morada</h2>
+        <span class="status status--dev">em breve</span>
+        <p>CRM para corretores autônomos e pequenas imobiliárias. Página em construção, em breve visível para você.</p>
+        <div class="estacao__acoes">
+          <button class="botao botao--neon botao--mini magnetico estacao__entrar" type="button">Entrar ↓</button>
+        </div>
+      </article>
+      <template>
+        <p class="rotulo"><span class="status status--dev">em breve</span> SaaS · imobiliário</p>
+        <h2 class="painel__titulo">Fechôu Morada</h2>
+        <p>CRM para corretores autônomos e pequenas imobiliárias: imóvel, cliente, visita, proposta e comissão no mesmo lugar, sem planilha solta.</p>
+        <ul class="caso__lista">
+          <li>Imóveis, leads com funil, agenda, financeiro e comissões por corretor</li>
+          <li>Dados de cada imobiliária isolados no banco</li>
+          <li>Permissões por papel: administrador e corretor</li>
+          <li>Cores e logo da imobiliária, alto contraste e modo para daltonismo</li>
+        </ul>
+        <div class="painel__planos" aria-label="Planos">
+          <div>Mensal<small>valor em breve</small></div>
+          <div>Trimestral<small>valor em breve</small></div>
+          <div>Anual<small>valor em breve</small></div>
+        </div>
+        <p class="em-breve">✦ Página em construção, em breve visível para você.</p>
+        <div class="caso__acoes">
+          <a class="botao botao--neon botao--mini" href="mailto:raphaelamarquesvanti@gmail.com?subject=Quero%20ser%20avisado%20quando%20o%20Fech%C3%B4u%20Morada%20abrir">Avisar-me quando abrir</a>
+          <a class="botao botao--vidro botao--mini" href="projetos.html">Ver o projeto →</a>
+        </div>
+      </template>
+    </section>
+
+    <!-- ===== Estação 2 ===== -->
+    <section class="trecho estacao" data-trecho data-lado="esq" data-cor="#fffea3"
+      data-titulo="Sistema sob medida" data-subtitulo="a sua ideia vira SaaS" data-status="sob consulta" data-rotulo="// 02 · SaaS"
+      aria-labelledby="t-s2">
+      <article class="estacao__card revela" style="--cor:#fffea3">
+        <p class="estacao__num">02 · SOB MEDIDA</p>
+        <h2 id="t-s2" class="estacao__titulo">Sistema sob medida</h2>
+        <span class="status status--valida">sob consulta</span>
+        <p>Tem uma ideia de sistema para vender por assinatura? Banco de dados, login, planos e painel, do zero.</p>
+        <div class="estacao__acoes">
+          <button class="botao botao--neon botao--mini magnetico estacao__entrar" type="button">Entrar ↓</button>
+        </div>
+      </article>
+      <template>
+        <p class="rotulo"><span class="status status--valida">sob consulta</span> projeto sob medida</p>
+        <h2 class="painel__titulo">Sistema sob medida</h2>
+        <p>Se você tem uma ideia de sistema para vender por assinatura, eu construo do banco à tela.</p>
+        <ul class="caso__lista">
+          <li>Banco de dados com regras de acesso por cliente (RLS)</li>
+          <li>Login, permissões e planos mensal, trimestral ou anual</li>
+          <li>Painel interno para você acompanhar clientes e uso</li>
+          <li>LGPD desde o primeiro dia</li>
+        </ul>
+        <div class="caso__acoes">
+          <a class="botao botao--neon botao--mini" href="index.html#contato">Conversar sobre a ideia</a>
+        </div>
+      </template>
+    </section>
+
+    <section class="trecho mundo__fim" data-trecho aria-labelledby="t-fim">
+      <div class="mundo__fim-texto">
+        <p class="rotulo">// fim da trilha</p>
+        <h2 id="t-fim" class="mundo__titulo">Mais sistemas <span class="script">a caminho</span></h2>
+        <p>Novos SaaS entram aqui assim que ficarem prontos.</p>
+        <div class="estacao__acoes">
+          <a class="botao botao--neon magnetico" href="projetos.html">Conhecer projetos reais</a>
+          <a class="botao botao--vidro magnetico" href="index.html#contato">Falar comigo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="painel" id="painel" aria-label="Detalhes do sistema">
+    <button class="painel__fechar" type="button" aria-label="Fechar">✕</button>
+    <div class="painel__corpo" id="painel-corpo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    <img src="assets/brand/logo-branco.png" alt="Raphaela Vanti" width="130" height="33" loading="lazy">
+    <p>Rapha Vanti · Desenvolvedora Full Stack e Engenheira de Dados<br>MEI · CNPJ 68.133.407/0001-20 · São Paulo/SP</p>
+    <p class="rodape__mini">Este site não usa cookies nem fontes externas. O robô é um personagem original da marca. <span id="ano"></span></p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/mundo3d.js"></script>
+</body>
+</html>

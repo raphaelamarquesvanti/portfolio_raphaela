@@ -16,7 +16,10 @@ Abre em http://localhost:3002. Ou instale a extensão **Live Server** no VS Code
 
 | O quê | Onde |
 |---|---|
-| Textos, projetos e contatos | `index.html` (procure por `[PREENCHER]`) |
+| Textos e contatos da Home | `index.html` (procure por `[PREENCHER]`) |
+| Projetos (página 3D) | `projetos.html`: cada `<section class="estacao">` é uma parada; o `<template>` dentro dela é o painel que abre |
+| SaaS (página 3D) | `saas.html`, no mesmo formato |
+| Mundo 3D (robô, logo, cenário) | `src/mundo3d.js` + `css/mundo.css` |
 | Cores, fontes e efeitos visuais | `css/estilos.css` (cores no topo, em `:root`) |
 | Abertura, cursor, setas, terminal | `js/main.js` |
 | Bugs que andam pela página | `js/bugs.js` |
@@ -31,6 +34,27 @@ e troque o nome do arquivo no `index.html` (hero: `.foto`; Sobre: `.polaroid`).
 Cada projeto tem caixinhas `.fluxo__no` (posição em `--x` e `--y`) e o atributo
 `data-ligacoes="0-1,1-2"` no `<figure class="fluxo">`, que diz quais caixas ligar com seta
 (a contagem começa em 0). As setas são desenhadas sozinhas pelo `js/main.js`.
+
+## Mundo 3D (Projetos e SaaS)
+
+As páginas `projetos.html` e `saas.html` não aparecem na Home: a Home só tem os botões
+"Conhecer projetos reais" e "Conhecer os SaaS".
+
+- O robô é um personagem **original** da marca (não é o Astro Bot da Sony).
+- Rolar a página leva o robô para dentro do cenário; cada parada é um projeto.
+- Clicar na tela flutuante ou em "Entrar" faz o logo descer, o robô subir nele e cair dentro do projeto; depois abre o painel com os detalhes.
+- Quem usa "Reduzir efeitos" (◐), pede menos movimento no sistema ou não tem WebGL vê a mesma página em lista, sem 3D.
+
+Para **adicionar um projeto**: copie uma `<section class="trecho estacao">` inteira, troque os textos
+e os atributos `data-titulo`, `data-subtitulo`, `data-status`, `data-cor` e `data-lado` (`esq` ou `dir`),
+e acrescente um `<li><button class="hud__ponto">` no HUD. O 3D se ajusta sozinho.
+
+Se mudar o código do 3D (`src/mundo3d.js`), gere de novo o arquivo usado pelo site:
+
+```bash
+npm install
+npm run build:3d
+```
 
 ## Efeitos
 - Abertura: terminal "compilando" o portfólio, com um bug que é corrigido (aparece uma vez por visita; botão **Pular**).

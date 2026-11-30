@@ -1,0 +1,106 @@
+/* Rapha Vanti · páginas Projetos e SaaS (mundo 3D por cima do estilo base). */
+
+/* ---------- tela 3D ---------- */
+.mundo__canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: none; touch-action: pan-y; }
+.com-3d .mundo__canvas { display: block; }
+.com-3d .fundo { display: none; }          /* o 3D já é o fundo: economiza pintura */
+
+/* ---------- trilha: cada trecho é uma "tela" de rolagem ---------- */
+.trilha { position: relative; z-index: 1; pointer-events: none; }
+.trilha a, .trilha button, .estacao__card, .mundo__intro-texto, .mundo__fim-texto { pointer-events: auto; }
+.trecho { min-height: 100svh; display: flex; align-items: center; width: var(--larg); margin: 0 auto; padding: 7rem 0 4rem; }
+
+/* abertura */
+.mundo__intro { align-items: flex-end; padding-bottom: 12vh; }
+.mundo__intro-texto { max-width: 34rem; }
+.mundo__titulo { font: 800 clamp(2.6rem, 7vw, 5.6rem)/.92 var(--f-display); letter-spacing: -.045em; text-transform: uppercase; margin: .4rem 0 1rem; }
+.mundo__titulo .script { display: block; font-size: .62em; color: var(--amarelo); text-shadow: 0 0 22px rgba(255, 254, 163, .45); margin-top: .3rem; }
+.mundo__intro p { color: var(--texto-suave); max-width: 40ch; }
+.dica-rolar { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1rem; font: 700 .72rem/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--amarelo); }
+.dica-rolar i { width: 22px; height: 34px; border: 2px solid currentColor; border-radius: 12px; position: relative; }
+.dica-rolar i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: currentColor; animation: rodinha 1.6s var(--ease) infinite; }
+@keyframes rodinha { 60% { transform: translateY(9px); opacity: 0; } 100% { opacity: 0; } }
+
+/* estações */
+.estacao { justify-content: flex-start; }
+.estacao[data-lado="dir"] { justify-content: flex-end; }
+.estacao__card {
+  --cor: #ce3073;
+  width: min(25rem, 100%); padding: 1.5rem 1.5rem 1.3rem; border-radius: var(--raio);
+  background: rgba(28, 22, 23, .72); border: 1px solid rgba(248, 247, 243, .14);
+  backdrop-filter: blur(10px); box-shadow: 0 24px 60px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .02);
+  position: relative;
+}
+.estacao__card::before { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; top: -1px; height: 2px; background: var(--cor); box-shadow: 0 0 16px var(--cor); }
+.estacao__num { font: 800 .8rem/1 var(--f-mono); color: var(--cor); letter-spacing: .14em; }
+.estacao__titulo { font: 800 clamp(1.6rem, 3vw, 2.2rem)/1 var(--f-display); letter-spacing: -.03em; margin: .7rem 0 .5rem; }
+.estacao__card p { color: var(--texto-suave); font-size: .98rem; margin: .8rem 0 1.1rem; }
+.estacao__card .status { display: inline-block; }
+.estacao__acoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* final */
+.mundo__fim { justify-content: center; text-align: center; }
+.mundo__fim-texto { max-width: 36rem; }
+.mundo__fim-texto .estacao__acoes { justify-content: center; margin-top: 1.4rem; }
+
+/* ---------- HUD: profundidade + atalhos ---------- */
+.hud { position: fixed; right: 1.2rem; top: 50%; transform: translateY(-50%); z-index: 5; display: none; flex-direction: column; align-items: center; gap: .9rem; }
+.com-3d .hud { display: flex; }
+.hud__medidor { font: 700 .62rem/1.3 var(--f-mono); letter-spacing: .14em; text-align: center; color: var(--texto-suave); writing-mode: vertical-rl; transform: rotate(180deg); }
+.hud__medidor b { color: var(--amarelo); font-size: .8rem; }
+.hud__pontos { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.hud__ponto { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rosa-claro); background: transparent; cursor: pointer; padding: 0; transition: transform .3s var(--ease), background .3s; }
+.hud__ponto.ativo { background: var(--amarelo); border-color: var(--amarelo); transform: scale(1.35); box-shadow: 0 0 12px var(--amarelo); }
+.em-queda .hud, .em-queda .trilha { opacity: 0; transition: opacity .3s; }
+.em-queda .trilha { pointer-events: none; }
+.em-queda .trilha * { pointer-events: none; }
+
+/* ---------- painel do projeto ---------- */
+.painel {
+  --cor: #ce3073;
+  width: min(44rem, calc(100% - 2rem)); max-height: min(86svh, 52rem); padding: 0; border: 1px solid rgba(248, 247, 243, .16);
+  border-radius: 22px; background: linear-gradient(160deg, #2a2223, #161112); color: var(--off);
+  box-shadow: 0 0 0 1px var(--cor), 0 0 60px color-mix(in srgb, var(--cor) 45%, transparent), 0 40px 90px rgba(0, 0, 0, .6);
+}
+.painel::backdrop { background: rgba(14, 10, 11, .45); backdrop-filter: blur(3px); }
+.painel[open] { animation: painelEntra .5s var(--ease); }
+@keyframes painelEntra { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+.painel__fechar {
+  position: sticky; top: .8rem; float: right; margin: .8rem .8rem 0 0; z-index: 2;
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1px solid var(--linha);
+  background: rgba(28, 24, 24, .9); color: var(--off); font-size: 1.2rem; cursor: pointer;
+}
+.painel__fechar:hover { border-color: var(--cor); }
+.painel__corpo { padding: 2rem 2rem 2.2rem; }
+.painel__corpo .rotulo { margin-bottom: .6rem; }
+.painel__titulo { font: 800 clamp(1.9rem, 4.5vw, 3rem)/1 var(--f-display); letter-spacing: -.035em; margin: .4rem 0 1rem; }
+.painel__corpo > p { color: var(--texto-suave); }
+.painel__corpo .caso__lista { --cor: var(--cor); }
+.painel__corpo .caso__lista li::before { color: var(--cor); }
+.painel__planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1.4rem 0 0; }
+.painel__planos div { border: 1px dashed rgba(248, 247, 243, .25); border-radius: 12px; padding: .9rem; text-align: center; font: 700 .72rem/1.4 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.painel__planos small { display: block; color: var(--amarelo); font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: .25rem; }
+.em-breve { margin-top: 1.4rem; padding: 1rem 1.2rem; border-radius: 12px; background: rgba(255, 254, 163, .08); border: 1px solid rgba(255, 254, 163, .3); color: var(--amarelo); font-size: .95rem; }
+
+/* ---------- sem 3D (menos movimento ou sem WebGL): vira uma lista ---------- */
+.sem-3d .trecho { min-height: auto; padding: 2.5rem 0; }
+.sem-3d .mundo__intro { padding-top: 9rem; min-height: auto; }
+.sem-3d .estacao, .sem-3d .estacao[data-lado="dir"] { justify-content: flex-start; }
+.sem-3d .estacao__card { width: min(44rem, 100%); }
+.sem-3d .dica-rolar { display: none; }
+
+/* menu: página atual */
+.topo__nav a[aria-current="page"] { color: var(--off); }
+.topo__nav a[aria-current="page"]::before, .topo__nav a[aria-current="page"]::after { opacity: 1; }
+
+@media (max-width: 760px) {
+  .trecho { padding: 6rem 0 2.5rem; }
+  .estacao, .estacao[data-lado="dir"] { align-items: flex-end; justify-content: center; }
+  .estacao__card { padding: 1.2rem; }
+  .estacao__card p { display: none; }
+  .sem-3d .estacao__card p { display: block; }
+  .hud { right: .5rem; }
+  .painel__corpo { padding: 1.4rem 1.2rem 1.6rem; }
+  .painel__planos { grid-template-columns: 1fr; }
+}
+.pagina-mundo .rodape { position: relative; z-index: 1; background: rgba(26, 20, 22, .85); }
