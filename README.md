@@ -17,7 +17,7 @@ Abre em http://localhost:3002. Ou instale a extensão **Live Server** no VS Code
 | O quê | Onde |
 |---|---|
 | Textos e contatos da Home | `index.html` (procure por `[PREENCHER]`) |
-| Projetos (página 3D) | `projetos.html`: cada `<section class="estacao">` é uma parada; o `<template>` dentro dela é o painel que abre |
+| Sistemas (página 3D) | `sistemas.html`: cada `<section class="estacao">` é uma parada; o `<template>` dentro dela é o painel que abre |
 | SaaS (página 3D) | `saas.html`, no mesmo formato |
 | Mundo 3D (robô, logo, cenário) | `src/mundo3d.js` + `css/mundo.css` |
 | Cores, fontes e efeitos visuais | `css/estilos.css` (cores no topo, em `:root`) |
@@ -37,8 +37,8 @@ Cada projeto tem caixinhas `.fluxo__no` (posição em `--x` e `--y`) e o atribut
 
 ## Mundo 3D (Projetos e SaaS)
 
-As páginas `projetos.html` e `saas.html` não aparecem na Home: a Home só tem os botões
-"Conhecer projetos reais" e "Conhecer os SaaS".
+As páginas `sistemas.html` e `saas.html` não aparecem na Home: a Home só tem os botões
+"Conhecer sistemas reais" e "Conhecer os SaaS".
 
 - O robô é um personagem **original** da marca (não é o Astro Bot da Sony).
 - Rolar a página leva o robô para dentro do cenário; cada parada é um projeto.

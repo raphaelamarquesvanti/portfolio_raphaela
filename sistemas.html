@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistemas reais · Rapha Vanti</title>
+  <meta name="description" content="Sistemas reais da Raphaela Vanti, desenvolvedora full stack e engenheira de dados: Reporte de Vagas (BR Talent) e Play of Language.">
+  <meta name="theme-color" content="#1a1416">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/mundo.css">
+  <link rel="modulepreload" href="js/mundo3d.js">
+</head>
+<body class="pagina-mundo">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="fundo" aria-hidden="true">
+    <div class="fundo__aurora"></div>
+    <div class="fundo__grid"></div>
+    <div class="fundo__ruido"></div>
+  </div>
+  <canvas class="mundo__canvas" id="mundo-canvas" data-logo="assets/brand/logo-rosa-claro.png" aria-hidden="true"></canvas>
+
+  <!-- ============ MENU ============ -->
+  <header class="topo" id="topo">
+    <a class="topo__logo" href="index.html" aria-label="Rapha Vanti, página inicial">
+      <img src="assets/brand/logo-rosa-claro.png" alt="Raphaela Vanti" width="156" height="39">
+    </a>
+    <nav class="topo__nav" aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="sistemas.html" aria-current="page">Sistemas</a>
+      <a href="saas.html">SaaS</a>
+      <a href="index.html#sobre">Sobre</a>
+    </nav>
+    <div class="topo__acoes">
+      <button class="botao botao--mini" type="button" id="reduzir" aria-pressed="false" title="Reduzir efeitos (desliga o 3D)">
+        <span aria-hidden="true">◐</span><span class="sr">Reduzir efeitos</span>
+      </button>
+      <a class="botao botao--neon botao--mini magnetico" href="index.html#contato">Contratar</a>
+    </div>
+  </header>
+
+  <!-- HUD: profundidade e atalhos para cada projeto -->
+  <aside class="hud" aria-label="Atalhos dos sistemas">
+    <p class="hud__medidor">PROFUNDIDADE <b id="medidor-valor">000</b> m</p>
+    <ul class="hud__pontos">
+      <li><button class="hud__ponto" type="button" aria-label="Ir para Reporte de Vagas"></button></li>
+      <li><button class="hud__ponto" type="button" aria-label="Ir para Play of Language"></button></li>
+    </ul>
+  </aside>
+
+  <main id="conteudo" class="trilha">
+
+    <section class="trecho mundo__intro" data-trecho aria-labelledby="t-sistemas">
+      <div class="mundo__intro-texto">
+        <p class="rotulo"><span class="pisca">▍</span> // sistemas reais</p>
+        <h1 id="t-sistemas" class="mundo__titulo">Sistemas <span class="script">que saíram do papel</span></h1>
+        <p>Role para o robô entrar no cenário. Em cada parada tem um sistema real: clique na tela flutuante (ou em “Entrar”) e ele cai lá dentro.</p>
+        <p class="dica-rolar" aria-hidden="true"><i></i> role para entrar</p>
+      </div>
+    </section>
+
+    <!-- ===== Estação 1 ===== -->
+    <section class="trecho estacao" data-trecho data-lado="dir" data-cor="#ce3073"
+      data-titulo="Reporte de Vagas" data-subtitulo="sistema interno · BR Talent" data-status="no ar" data-status-cor="#fffea3" data-rotulo="// 01 · sistema"
+      aria-labelledby="t-e1">
+      <article class="estacao__card revela" style="--cor:#ce3073">
+        <p class="estacao__num">01 · BR TALENT</p>
+        <h2 id="t-e1" class="estacao__titulo">Reporte de Vagas</h2>
+        <span class="status status--valida">no ar</span>
+        <p>Sistema que substituiu a planilha de vagas de uma consultoria de recrutamento: regras no banco, histórico de tudo e nada é excluído.</p>
+        <div class="estacao__acoes">
+          <button class="botao botao--neon botao--mini magnetico estacao__entrar" type="button">Entrar ↓</button>
+          <a class="botao botao--vidro botao--mini magnetico" href="projetos/reporte-de-vagas.html">Ver por dentro →</a>
+        </div>
+      </article>
+      <template>
+        <p class="rotulo"><span class="status status--valida">no ar</span> sistema interno · BR Talent</p>
+        <h2 class="painel__titulo">Reporte de Vagas</h2>
+        <p>Sistema web que substituiu a planilha de reporte de vagas da BR Talent, consultoria de recrutamento.
+          Ninguém digita fórmula: campos tipados, status em lista fechada e SLA em dias úteis calculado pelo servidor.</p>
+        <ul class="caso__lista">
+          <li>Toda mudança registrada: quem, quando, antes, depois e por quê</li>
+          <li>Consultor vê apenas as próprias vagas (regras no banco, não na tela)</li>
+          <li>Auditoria com hash encadeado e nada é excluído</li>
+          <li>Dashboard, clientes, candidatos e exportação em PDF e CSV</li>
+          <li>Importador em Python que levou a planilha antiga para o banco</li>
+        </ul>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Supabase</li><li>Postgres + RLS</li><li>Python</li><li>Cloudflare Pages</li>
+        </ul>
+        <div class="caso__acoes">
+          <a class="botao botao--neon botao--mini botao--wpp" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vi%20o%20sistema%20Reporte%20de%20Vagas%20no%20seu%20portf%C3%B3lio%20e%20quero%20conhecer%20mais%20ou%20desenvolver%20um%20sistema%20igual." target="_blank" rel="noopener">Quero um sistema assim</a>
+          <a class="botao botao--vidro botao--mini" href="projetos/reporte-de-vagas.html">Ver por dentro →</a>
+          <a class="botao botao--vidro botao--mini" href="https://www.reporte.brtalent.com.br/" target="_blank" rel="noopener">Acessar o sistema ↗</a>
+        </div>
+      </template>
+    </section>
+
+    <!-- ===== Estação 2 ===== -->
+    <section class="trecho estacao" data-trecho data-lado="esq" data-cor="#fffea3"
+      data-titulo="Play of Language" data-subtitulo="plataforma · educação" data-status="em desenvolvimento" data-rotulo="// 02 · sistema"
+      aria-labelledby="t-e2">
+      <article class="estacao__card revela" style="--cor:#fffea3">
+        <p class="estacao__num">02 · EDUCAÇÃO</p>
+        <h2 id="t-e2" class="estacao__titulo">Play of Language</h2>
+        <span class="status status--dev">em desenvolvimento</span>
+        <p>Jogos para crianças, jovens e adultos treinarem idiomas sozinhos, com amigos ou em sala de aula.</p>
+        <div class="estacao__acoes">
+          <button class="botao botao--neon botao--mini magnetico estacao__entrar" type="button">Entrar ↓</button>
+        </div>
+      </article>
+      <template>
+        <p class="rotulo"><span class="status status--dev">em desenvolvimento</span> plataforma · educação</p>
+        <h2 class="painel__titulo">Play of Language</h2>
+        <p>Plataforma de jogos para crianças, jovens e adultos treinarem idiomas, sozinhos, com amigos ou em sala de aula.
+          Inglês, espanhol e francês, com italiano, alemão, japonês e coreano a caminho.</p>
+        <ul class="caso__lista">
+          <li>Jogos como Restaurante, Gato no Labirinto, Memória, Shadowing com microfone e Fuga do Dragão</li>
+          <li>Salas multiplayer de até 4 jogadores; o servidor corrige tudo (sem trapaça)</li>
+          <li>Área do professor: turmas, provas, atividades e notas</li>
+          <li>Evolução com gráfico e PDF de cada partida</li>
+          <li>Modo infantil e jovem/adulto, tema claro ou escuro</li>
+        </ul>
+        <ul class="tags" aria-label="Tecnologias">
+          <li>React</li><li>TypeScript</li><li>Node.js</li><li>Express</li><li>Socket.io</li><li>Supabase</li><li>Render</li>
+        </ul>
+        <div class="caso__acoes">
+          <a class="botao botao--neon botao--mini botao--wpp" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vi%20o%20sistema%20Play%20of%20Language%20no%20seu%20portf%C3%B3lio%20e%20quero%20conhecer%20mais%20ou%20desenvolver%20um%20sistema%20igual." target="_blank" rel="noopener">Quero um sistema assim</a>
+        </div>
+      </template>
+    </section>
+
+    <section class="trecho mundo__fim" data-trecho aria-labelledby="t-fim">
+      <div class="mundo__fim-texto">
+        <p class="rotulo">// fim da trilha</p>
+        <h2 id="t-fim" class="mundo__titulo">O próximo <span class="script">pode ser o seu</span></h2>
+        <p>Conte o que hoje vive em planilha, papel ou na cabeça de alguém. Eu transformo em sistema.</p>
+        <div class="estacao__acoes">
+          <a class="botao botao--neon magnetico" href="index.html#contato">Começar um projeto</a>
+          <a class="botao botao--vidro magnetico" href="saas.html">Ver SaaS →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="painel" id="painel" aria-label="Detalhes do sistema">
+    <button class="painel__fechar" type="button" aria-label="Fechar">✕</button>
+    <div class="painel__corpo" id="painel-corpo"></div>
+  </dialog>
+
+  <footer class="rodape">
+    <img src="assets/brand/logo-branco.png" alt="Raphaela Vanti" width="130" height="33" loading="lazy">
+    <p>Rapha Vanti · Desenvolvedora Full Stack e Engenheira de Dados<br>MEI · CNPJ 68.133.407/0001-20 · São Paulo/SP</p>
+    <p class="rodape__mini">Este site não usa cookies nem fontes externas. O robô é um personagem original da marca. <span id="ano"></span></p>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/mundo3d.js"></script>
+</body>
+</html>
