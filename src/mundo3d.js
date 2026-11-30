@@ -8,7 +8,7 @@
    recebe a página em lista, sem 3D. */
 import {
   WebGLRenderer, Scene, Color, FogExp2, PerspectiveCamera, HemisphereLight, DirectionalLight,
-  PointLight, Group, Mesh, MeshStandardMaterial, MeshBasicMaterial, SphereGeometry, CapsuleGeometry,
+  PointLight, Group, Mesh, MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, SphereGeometry, CapsuleGeometry,
   CylinderGeometry, ConeGeometry, OctahedronGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
   RingGeometry, BoxGeometry, BufferGeometry, Float32BufferAttribute, Points, PointsMaterial,
   CanvasTexture, TextureLoader, SRGBColorSpace, AdditiveBlending, DoubleSide, Raycaster, Vector2,
@@ -79,8 +79,17 @@ function criarMundo() {
   const N = estacoes.length;
   const FIM = -(N + 1) * GAP;
 
-  const renderer = new WebGLRenderer({ canvas, antialias: !celular, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, celular ? 1.25 : 1.6));
+  // nitidez: começa alta e só desce um degrau por vez se o aparelho não acompanhar
+  const degraus = (celular ? [1.75, 1.5, 1.25] : [1.6, 1.3, 1]).filter((d, i) => i === 0 || d < devicePixelRatio);
+  let degrau = 0;
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, degraus[0]));
+  // no celular o cenário usa um material mais leve (sem reflexo metálico)
+  function matCenario(o) {
+    if (!celular) return new MeshStandardMaterial(o);
+    const { roughness, metalness, ...resto } = o;
+    return new MeshLambertMaterial(resto);
+  }
   renderer.outputColorSpace = SRGBColorSpace;
 
   const cena = new Scene();
@@ -101,7 +110,7 @@ function criarMundo() {
   cena.add(grade);
 
   const placas = new InstancedMesh(new BoxGeometry(1.5, 0.18, 1.5),
-    new MeshStandardMaterial({ color: COR.grafite, roughness: 0.35, metalness: 0.4, emissive: COR.rosa, emissiveIntensity: 0.06 }),
+    matCenario({ color: COR.grafite, roughness: 0.35, metalness: 0.4, emissive: COR.rosa, emissiveIntensity: 0.06 }),
     Math.ceil((-FIM + 14) / 1.75) * 2);
   {
     const o = new Object3D(); let k = 0;
@@ -144,7 +153,7 @@ function criarMundo() {
   }
   // cubinhos flutuando
   const cubos = new InstancedMesh(new BoxGeometry(0.5, 0.5, 0.5),
-    new MeshStandardMaterial({ color: COR.vinho, emissive: COR.rosa, emissiveIntensity: 0.35, roughness: 0.4 }), celular ? 30 : 70);
+    matCenario({ color: COR.vinho, emissive: COR.rosa, emissiveIntensity: 0.35, roughness: 0.4 }), celular ? 30 : 70);
   const dadosCubos = [];
   {
     for (let i = 0; i < cubos.count; i++) {
@@ -214,10 +223,10 @@ function criarMundo() {
     const grupo = new Group(); grupo.position.set(x, 0, z); cena.add(grupo);
 
     const ilha = new Mesh(new CylinderGeometry(3.4, 2.6, 1.2, 40),
-      new MeshStandardMaterial({ color: COR.grafite, roughness: 0.5, metalness: 0.3 }));
+      matCenario({ color: COR.grafite, roughness: 0.5, metalness: 0.3 }));
     ilha.position.y = -1.05; grupo.add(ilha);
     const topoIlha = new Mesh(new CircleGeometry(3.35, 48),
-      new MeshStandardMaterial({ color: cor, emissive: cor, emissiveIntensity: 0.25, roughness: 0.6 }));
+      matCenario({ color: cor, emissive: cor, emissiveIntensity: 0.25, roughness: 0.6 }));
     topoIlha.rotation.x = -Math.PI / 2; topoIlha.position.y = -0.44; grupo.add(topoIlha);
     const borda = new Mesh(new TorusGeometry(3.4, 0.07, 8, 64), new MeshBasicMaterial({ color: cor }));
     borda.rotation.x = Math.PI / 2; borda.position.y = -0.44; grupo.add(borda);
@@ -226,7 +235,7 @@ function criarMundo() {
     if (retrato) tela.scale.setScalar(0.62);
     grupo.add(tela);
     const corpo = new Mesh(new RoundedBoxGeometry(5.4, 3.5, 0.32, 4, 0.14),
-      new MeshStandardMaterial({ color: 0x120d0e, roughness: 0.25, metalness: 0.5 }));
+      matCenario({ color: 0x120d0e, roughness: 0.25, metalness: 0.5 }));
     tela.add(corpo);
     const face = new Mesh(new PlaneGeometry(5.1, 3.19), new MeshBasicMaterial({ map: desenharTela(est, i), toneMapped: false }));
     face.position.z = 0.17; tela.add(face);
@@ -238,7 +247,7 @@ function criarMundo() {
     // portal da estação
     const portal = new Mesh(new TorusGeometry(8.2, 0.12, 8, 80, Math.PI), new MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.9 }));
     portal.position.set(-x, -0.5, 0); grupo.add(portal);
-    const luz = new PointLight(cor, 22, 16, 1.4); luz.position.set(0, 3, 2.5); grupo.add(luz);
+    if (!celular) { const luz = new PointLight(cor, 22, 16, 1.4); luz.position.set(0, 3, 2.5); grupo.add(luz); }
 
     return { grupo, tela, aura, x, z, cor, pouso: new Vector3(x * 0.82, 0, z + 1.9), redesenhar: () => {
       face.material.map.dispose(); face.material.map = desenharTela(est, i); face.material.needsUpdate = true;
@@ -257,10 +266,10 @@ function criarMundo() {
   const plataforma = new Group();
   {
     const corpo = new Mesh(new RoundedBoxGeometry(6.6, 1.5, 2.8, 5, 0.55),
-      new MeshStandardMaterial({ color: COR.grafite, roughness: 0.22, metalness: 0.55 }));
+      matCenario({ color: COR.grafite, roughness: 0.22, metalness: 0.55 }));
     plataforma.add(corpo);
     const tampa = new Mesh(new RoundedBoxGeometry(6.0, 0.12, 2.3, 3, 0.05),
-      new MeshStandardMaterial({ color: COR.rosa, emissive: COR.rosa, emissiveIntensity: 0.55, roughness: 0.4 }));
+      matCenario({ color: COR.rosa, emissive: COR.rosa, emissiveIntensity: 0.55, roughness: 0.4 }));
     tampa.position.y = 0.76; plataforma.add(tampa);
     const faixa = new Mesh(new BoxGeometry(6.7, 0.07, 2.9), new MeshBasicMaterial({ color: COR.rosaClaro }));
     faixa.position.y = -0.55; plataforma.add(faixa);
@@ -372,8 +381,13 @@ function criarMundo() {
 
   /* ---------- tamanho ---------- */
   let deslocAtual = -1, largo = innerWidth > innerHeight * 1.15 && innerWidth > 900;
-  function redimensionar() {
-    const w = innerWidth, h = innerHeight;
+  // a barra de endereço do celular muda a altura o tempo todo ao rolar:
+  // só refaz o 3D quando a largura muda ou a altura muda muito (girar o aparelho)
+  let ultW = 0, ultH = 0;
+  function redimensionar(forcar) {
+    const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+    if (forcar !== true && w === ultW && Math.abs(h - ultH) < 160) { lerRolagem(); return; }
+    ultW = w; ultH = h;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w < h ? 68 : 55;
@@ -387,7 +401,7 @@ function criarMundo() {
   /* ---------- animação ---------- */
   const tmp = new Vector3(), casaQ = new Vector3(), alvoPlat = new Vector3(), camAlvo = new Vector3(), olharAlvo = new Vector3(), olhar = new Vector3(0, 1.5, -5);
   const o3 = new Object3D();
-  let mediaDt = 0.016, leve = false; const tInicio = performance.now() / 1000;
+  let mediaDt = 0.016, ultimaTroca = 0; const tInicio = performance.now() / 1000;
   let ultimo = performance.now(), parado = 0, fase = 0, velT = 0, rodando = true, pausado = false, piscar = 3;
   const ease = (x) => 1 - Math.pow(1 - x, 3);
 
@@ -413,8 +427,9 @@ function criarMundo() {
     const tempo = agora / 1000;
     // computador lento: baixa a resolução do 3D uma vez (o clique e a rolagem continuam leves)
     mediaDt = mediaDt * 0.95 + dt * 0.05;
-    if (!leve && tempo - tInicio > 3 && mediaDt > 0.028) {
-      leve = true; renderer.setPixelRatio(1); redimensionar();
+    if (tempo - tInicio > 2.5 && tempo - ultimaTroca > 2.5 && mediaDt > 0.024 && degrau < degraus.length - 1) {
+      degrau++; ultimaTroca = tempo;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, degraus[degrau])); redimensionar(true);
     }
 
     // o robô persegue a rolagem com aceleração e velocidade máxima de corrida
@@ -616,6 +631,8 @@ function criarMundo() {
       if (novo !== sobre) { sobre = novo; canvas.style.cursor = sobre >= 0 ? "pointer" : ""; }
     } else if (sobre !== -1) { sobre = -1; canvas.style.cursor = ""; }
 
+    if (estado === "dentro" && tq > 3.2) return;          // painel aberto: economiza bateria
+    if (estado === "dentro") tq += dt;
     renderer.render(cena, camera);
   }
   lerRolagem(); t = alvoT;
