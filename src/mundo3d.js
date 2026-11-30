@@ -11,7 +11,7 @@
 import {
   WebGLRenderer, Scene, Color, FogExp2, PerspectiveCamera, HemisphereLight, DirectionalLight,
   PointLight, Group, Mesh, MeshStandardMaterial, MeshLambertMaterial, MeshBasicMaterial, SphereGeometry, CapsuleGeometry,
-  CylinderGeometry, ConeGeometry, OctahedronGeometry, Shape, ExtrudeGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
+  CylinderGeometry, ConeGeometry, OctahedronGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
   RingGeometry, BoxGeometry, BufferGeometry, Float32BufferAttribute, Points, PointsMaterial,
   CanvasTexture, TextureLoader, SRGBColorSpace, AdditiveBlending, DoubleSide, Raycaster, Vector2,
   Vector3, GridHelper, InstancedMesh, Object3D, MathUtils, Shape, Path, ExtrudeGeometry
