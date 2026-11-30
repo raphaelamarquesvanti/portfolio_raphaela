@@ -1,6 +1,8 @@
 /* Rapha Vanti · Mundo 3D das páginas Projetos e SaaS.
-   Um robozinho original (nas cores da marca) entra no cenário conforme a rolagem.
-   Ao escolher uma estação, ele sobe no logo flutuante e cai dentro do projeto.
+   Um robozinho original (nas cores da marca) chega voando na nave (o logo deitado, em 3D),
+   salta na passarela e entra no cenário conforme a rolagem.
+   Ao escolher uma estação, a nave volta, ele sobe nela e cai dentro do projeto.
+   Versão anterior (logo em pé, robô começando em cima dele): tag git robo-antes-da-nave.
 
    Código-fonte. O arquivo usado pelo site é js/mundo3d.js, gerado com:
      npm run build:3d
@@ -12,9 +14,10 @@ import {
   CylinderGeometry, ConeGeometry, OctahedronGeometry, TorusGeometry, PlaneGeometry, CircleGeometry,
   RingGeometry, BoxGeometry, BufferGeometry, Float32BufferAttribute, Points, PointsMaterial,
   CanvasTexture, TextureLoader, SRGBColorSpace, AdditiveBlending, DoubleSide, Raycaster, Vector2,
-  Vector3, GridHelper, InstancedMesh, Object3D, MathUtils
+  Vector3, GridHelper, InstancedMesh, Object3D, MathUtils, Shape, Path, ExtrudeGeometry
 } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { LOGO_FORMA } from "./logo-forma.js";
 
 const raiz = document.documentElement;
 const canvas = document.getElementById("mundo-canvas");
@@ -262,33 +265,57 @@ function criarMundo() {
   const discoFim = new Mesh(new CircleGeometry(4.8, 64), new MeshBasicMaterial({ color: COR.rosa, transparent: true, opacity: 0.25, blending: AdditiveBlending, depthWrite: false }));
   discoFim.position.copy(portalFim.position); cena.add(discoFim);
 
-  /* ---------- o logo flutuante (a "plataforma" de onde o robô cai) ---------- */
+  /* ---------- a nave: o logo "Raphaela Vanti" deitado, em 3D, sobre um casco que voa ---------- */
   const plataforma = new Group();
+  const chamas = [];
   {
-    const corpo = new Mesh(new RoundedBoxGeometry(6.6, 1.5, 2.8, 5, 0.55),
-      matCenario({ color: COR.grafite, roughness: 0.22, metalness: 0.55 }));
-    plataforma.add(corpo);
-    const tampa = new Mesh(new RoundedBoxGeometry(6.0, 0.12, 2.3, 3, 0.05),
-      matCenario({ color: COR.rosa, emissive: COR.rosa, emissiveIntensity: 0.55, roughness: 0.4 }));
-    tampa.position.y = 0.76; plataforma.add(tampa);
-    const faixa = new Mesh(new BoxGeometry(6.7, 0.07, 2.9), new MeshBasicMaterial({ color: COR.rosaClaro }));
-    faixa.position.y = -0.55; plataforma.add(faixa);
-    const logoTex = new TextureLoader().load(canvas.dataset.logo);
-    logoTex.colorSpace = SRGBColorSpace; logoTex.anisotropy = 8;
-    const logo = new Mesh(new PlaneGeometry(5.2, 1.31), new MeshBasicMaterial({ map: logoTex, transparent: true, toneMapped: false }));
-    logo.position.set(0, -0.02, 1.43); logo.scale.setScalar(0.92); plataforma.add(logo);
+    const casco = new Mesh(new RoundedBoxGeometry(7.6, 0.5, 2.7, 5, 0.24),
+      matCenario({ color: COR.grafite, roughness: 0.25, metalness: 0.6 }));
+    plataforma.add(casco);
+    const quilha = new Mesh(new RoundedBoxGeometry(5.4, 0.4, 1.8, 4, 0.18),
+      matCenario({ color: COR.vinho, roughness: 0.4, metalness: 0.3, emissive: COR.vinho, emissiveIntensity: 0.25 }));
+    quilha.position.y = -0.36; plataforma.add(quilha);
+    const neon = new Mesh(new RoundedBoxGeometry(7.72, 0.07, 2.82, 4, 0.03), new MeshBasicMaterial({ color: COR.rosaClaro }));
+    neon.position.y = 0.02; plataforma.add(neon);
+    // letras do logo, extrudadas e deitadas no convés
+    const formas = LOGO_FORMA.map(([contorno, furos]) => {
+      const pontos = (arr) => { const v = []; for (let k = 0; k < arr.length; k += 2) v.push(new Vector2(arr[k], arr[k + 1])); return v; };
+      const f = new Shape(pontos(contorno));
+      furos.forEach((h) => f.holes.push(new Path(pontos(h))));
+      return f;
+    });
+    const letras = new Mesh(
+      new ExtrudeGeometry(formas, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.018, bevelSegments: 2, curveSegments: 4 }),
+      [new MeshBasicMaterial({ color: COR.rosa, toneMapped: false }),
+       matCenario({ color: COR.rosaClaro, emissive: COR.rosa, emissiveIntensity: 0.35, roughness: 0.4 })]);
+    letras.rotation.x = -Math.PI / 2; letras.position.y = 0.25; letras.scale.setScalar(0.96);
+    plataforma.add(letras);
+    // aletas traseiras e propulsores
+    for (const x of [-3.3, 3.3]) {
+      const aleta = new Mesh(new BoxGeometry(0.5, 0.5, 0.1), new MeshBasicMaterial({ color: COR.rosa }));
+      aleta.position.set(x, 0.42, -1.25); aleta.rotation.z = x > 0 ? -0.5 : 0.5; plataforma.add(aleta);
+    }
+    for (const x of [-2.4, 0, 2.4]) {
+      const bocal = new Mesh(new CylinderGeometry(0.34, 0.42, 0.18, 20), matCenario({ color: COR.grafite, roughness: 0.3, metalness: 0.7 }));
+      bocal.position.set(x, -0.6, 0); plataforma.add(bocal);
+      const luz = new Mesh(new CircleGeometry(0.3, 20), new MeshBasicMaterial({ color: COR.amarelo, toneMapped: false }));
+      luz.rotation.x = Math.PI / 2; luz.position.set(x, -0.7, 0); plataforma.add(luz);
+      const chama = new Mesh(new ConeGeometry(0.26, 0.75, 16, 1, true), new MeshBasicMaterial({ color: COR.amarelo, transparent: true, opacity: 0.3, blending: AdditiveBlending, depthWrite: false }));
+      chama.rotation.x = Math.PI; chama.position.set(x, -1.08, 0); plataforma.add(chama); chamas.push(chama);
+    }
     // "botões" de brilho amarelo nos cantos
-    for (const x of [-2.55, 2.55]) {
-      const b = new Mesh(new OctahedronGeometry(0.22), new MeshBasicMaterial({ color: COR.amarelo }));
-      b.position.set(x, 1.05, 0.6); b.userData.gira = true; plataforma.add(b);
+    for (const x of [-3.45, 3.45]) {
+      const b = new Mesh(new OctahedronGeometry(0.18), new MeshBasicMaterial({ color: COR.amarelo }));
+      b.position.set(x, 0.55, 1.0); b.userData.gira = true; plataforma.add(b);
     }
     const brilho = new Mesh(new CircleGeometry(4.2, 48), new MeshBasicMaterial({ color: COR.rosa, transparent: true, opacity: 0.18, blending: AdditiveBlending, depthWrite: false }));
-    brilho.rotation.x = -Math.PI / 2; brilho.position.y = -0.85; plataforma.add(brilho);
+    brilho.rotation.x = -Math.PI / 2; brilho.position.y = -1.5; plataforma.add(brilho);
   }
   const casaPlataforma = new Vector3(0, 5.2, -3.2);
   plataforma.position.copy(casaPlataforma);
   cena.add(plataforma);
-  const TOPO_PLAT = 0.82;                     // altura do topo do logo em relação ao centro
+  const TOPO_PLAT = 0.5;                      // altura do convés (em cima das letras) em relação ao centro da nave
+  const INCLINA_NAVE = 0.42;                  // parada no alto, a nave inclina o convés para a câmera (dá para ler o logo)
 
   // feixe de luz que "puxa" o robô para o logo
   const feixe = new Mesh(new CylinderGeometry(0.55, 0.9, 1, 24, 1, true),
@@ -367,7 +394,7 @@ function criarMundo() {
 
   /* ---------- a queda ---------- */
   // estado: "livre" (segue a rolagem) · "queda" (animação) · "dentro" (painel aberto) · "volta"
-  let estado = "livre", tq = 0, alvoQueda = null, origemQueda = new Vector3(), estQueda = -1, tremor = 0;
+  let estado = "livre", tq = 0, alvoQueda = null, origemQueda = new Vector3(), estQueda = -1, tremor = 0, tAterr = -9;
   function entrar(i) {
     if (estado !== "livre") return;
     estQueda = i; alvoQueda = dadosEst[i].pouso; tq = 0; estado = "queda";
@@ -406,17 +433,27 @@ function criarMundo() {
   const ease = (x) => 1 - Math.pow(1 - x, 3);
 
   function posicaoLivre(tt) {
-    // começa em pé em cima do logo; ao rolar, cai na estrada e entra no cenário
-    const z = -tt * GAP;
-    const p = { x: 0, y: 0, z: Math.min(0, z) };
-    const tl = casaPlataforma.y + TOPO_PLAT;
-    if (tt < 0.12) { p.y = tl; p.z = casaPlataforma.z; }
-    else if (tt < 0.42) {
-      const u = (tt - 0.12) / 0.3;
-      p.y = tl * (1 - u * u) + Math.sin(u * Math.PI) * 0.9;
-      p.z = MathUtils.lerp(casaPlataforma.z, Math.min(0, z) - 1, u);
-    }
-    return p;
+    // depois da chegada, o robô está sempre na passarela e anda para dentro do cenário
+    return { x: 0, y: 0, z: Math.min(0, -tt * GAP) };
+  }
+
+  // chegada: a nave vem voando com o robô em cima, para sobre a passarela e ele salta
+  const PONTO_SALTO = new Vector3(0, 2.7, -0.3);
+  const rotaChegada = [new Vector3(-34, 17, -50), new Vector3(18, 10, -22), new Vector3(-4, 3.4, -2), PONTO_SALTO];
+  const naRota = (u, alvo) => {                     // curva de Bézier cúbica
+    const [a, b, c, d] = rotaChegada, v = 1 - u;
+    return alvo.set(0, 0, 0).addScaledVector(a, v * v * v).addScaledVector(b, 3 * v * v * u)
+      .addScaledVector(c, 3 * v * u * u).addScaledVector(d, u * u * u);
+  };
+  const ORIGEM = new Vector3();
+  function aterrissar(pos, tempo) {
+    tremor = 0.35; tAterr = tempo;
+    poeira.position.set(pos.x, -0.4, pos.z); poeira.scale.setScalar(1); poeira.material.opacity = 0.9;
+    faiscas.forEach((f) => {
+      f.m.position.set(pos.x, 0.2, pos.z);
+      f.v.set((Math.random() - 0.5) * 7, 3 + Math.random() * 4, (Math.random() - 0.5) * 7);
+      f.m.material.opacity = 1;
+    });
   }
 
   function quadro(agora) {
@@ -454,13 +491,46 @@ function criarMundo() {
     let alvoRot = Math.PI;                                    // costas para a câmera (andando para dentro)
     let pulo = 0, bracoAlto = 0, noChao = false;
 
-    if (estado === "livre") {
+    let inclinaAlvo = 0, rolagemNave = 0;
+    if (estado === "chegada") {
+      tq += dt;
+      if (alvoT > 0.25 && tq < 2.0) tq = 2.0;                 // rolou logo de cara: pula direto para o salto
+      bot.rotation.x = 0; bot.rotation.z = 0;
+      if (tq < 2.25) {
+        // 1) voando na nave (inclina nas curvas), 2) freia e paira sobre a passarela
+        const u = ease(Math.min(1, tq / 2.0));
+        naRota(u, tmp);
+        const vx = tmp.x - plataforma.position.x;
+        plataforma.position.copy(tmp);
+        plataforma.position.y += tq > 2.0 ? Math.sin((tq - 2.0) * 9) * 0.05 : 0;
+        rolagemNave = MathUtils.clamp(-vx * 1.6, -0.5, 0.5);
+        inclinaAlvo = 0.12 * (1 - u);
+        plataforma.updateMatrixWorld();
+        bot.position.copy(plataforma.localToWorld(tmp.set(0, TOPO_PLAT, 0.15)));
+        bot.rotation.z = plataforma.rotation.z * 0.8;
+        bracoAlto = 0.45; alvoRot = 0;
+        chamas.forEach((c) => (c.material.opacity = 0.35 + Math.random() * 0.3));
+      } else if (tq < 2.85) {
+        // 3) salta da nave e cai na passarela
+        const u = (tq - 2.25) / 0.6;
+        const topo = PONTO_SALTO.y + TOPO_PLAT;
+        bot.position.set(0, topo * (1 - u * u) + Math.sin(u * Math.PI) * 0.9, MathUtils.lerp(PONTO_SALTO.z + 0.15, 0, u));
+        bracoAlto = 1; alvoRot = 0;
+        jatos.forEach((j) => (j.material.opacity = 0.5 + Math.random() * 0.3));
+        plataforma.position.lerp(casaPlataforma, Math.min(1, dt * 1.6));
+      } else {
+        // 4) pousou: amassa, poeira, e a nave sobe para o lugar dela
+        if (bot.position.y !== 0) { bot.position.copy(ORIGEM); aterrissar(ORIGEM, tempo); }
+        jatos.forEach((j) => (j.material.opacity = 0));
+        noChao = true; alvoRot = 0;
+        if (tq > 3.4) { estado = "livre"; t = alvoT; velT = 0; parado = 1.2; }
+      }
+    } else if (estado === "livre") {
       const p = posicaoLivre(t);
       bot.position.x += (p.x - bot.position.x) * Math.min(1, dt * 6);
       bot.position.z = p.z;
       bot.position.y = p.y;
       noChao = bot.position.y < 0.01;
-      if (bot.position.y > 0.01 && t >= 0.12) bracoAlto = 1;
       if (parado > 1.1) alvoRot = 0;                           // parou: vira e acena para você
       if (vel < -0.05) alvoRot = 0;                            // voltando: vem de frente
     } else if (estado === "queda") {
@@ -492,15 +562,7 @@ function criarMundo() {
         jatos.forEach((j) => (j.material.opacity = 0.5 + Math.random() * 0.3));
       } else {
         // 5) pousou: amassa, poeira, faíscas, tremor
-        if (bot.position.y !== 0) {
-          bot.position.copy(alvoQueda); tremor = 0.35;
-          poeira.position.set(alvoQueda.x, -0.4, alvoQueda.z); poeira.scale.setScalar(1); poeira.material.opacity = 0.9;
-          faiscas.forEach((f) => {
-            f.m.position.set(alvoQueda.x, 0.2, alvoQueda.z);
-            f.v.set((Math.random() - 0.5) * 7, 3 + Math.random() * 4, (Math.random() - 0.5) * 7);
-            f.m.material.opacity = 1;
-          });
-        }
+        if (bot.position.y !== 0) { bot.position.copy(alvoQueda); aterrissar(alvoQueda, tempo); }
         jatos.forEach((j) => (j.material.opacity = 0));
         alvoRot = 0;
         if (tq > 2.55) { estado = "dentro"; abrirPainel(estQueda); }
@@ -518,12 +580,17 @@ function criarMundo() {
       bracoAlto = 1;
       if (tq > 0.8) { estado = "livre"; t = alvoT; velT = 0; }
     }
-    if (estado !== "queda") {
-      // depois que o robô pula, o logo sobe para o céu e sai do caminho da câmera
+    if (estado !== "queda" && !(estado === "chegada" && tq < 2.85)) {
+      // parada no alto, a nave mostra o logo; ao rolar, sobe para o céu e sai do caminho da câmera
       const sobe = MathUtils.smoothstep(estado === "livre" ? t : alvoT, 0.14, 0.6);
       alvoPlat.set(casaPlataforma.x, casaPlataforma.y + sobe * 11, casaPlataforma.z - sobe * 6);
       plataforma.position.lerp(alvoPlat, Math.min(1, dt * (estado === "livre" ? 6 : 2.2)));
+      inclinaAlvo = INCLINA_NAVE * (1 - sobe);
     }
+    if (estado !== "chegada") chamas.forEach((c) => (c.material.opacity = 0.15 + Math.random() * 0.15));
+    plataforma.rotation.x += (inclinaAlvo - plataforma.rotation.x) * Math.min(1, dt * 4);
+    plataforma.rotation.z += (rolagemNave - plataforma.rotation.z) * Math.min(1, dt * 5);
+    chamas.forEach((c) => (c.scale.y = 0.85 + Math.random() * 0.3));
     plataforma.position.y += Math.sin(tempo * 1.4) * 0.004;
     plataforma.children.forEach((c) => { if (c.userData.gira) c.rotation.y += dt * 2; });
     feixe.position.set(plataforma.position.x, (plataforma.position.y + 0) / 2 - 0.4, plataforma.position.z);
@@ -559,10 +626,11 @@ function criarMundo() {
     olhos.forEach((o) => (o.scale.y = fechado ? 0.15 : 1));
     if (piscar < 0) piscar = 2 + Math.random() * 3;
     // amassar na aterrissagem
-    const amassa = estado === "queda" && tq > 2.05 && tq < 2.35 ? Math.sin((tq - 2.05) / 0.3 * Math.PI) * 0.3 : 0;
+    const amassa = tempo - tAterr < 0.3 ? Math.sin((tempo - tAterr) / 0.3 * Math.PI) * 0.3 : 0;
     bot.scale.set(1 + amassa, 1 - amassa, 1 + amassa);
     // sombra: diminui com a altura
     const chao = estado === "queda" || estado === "dentro" || estado === "volta" ? (alvoQueda ? alvoQueda.y : 0) : 0;
+    sombra.visible = !(estado === "chegada" && tq < 2.25);
     sombra.position.set(bot.position.x, -0.39, bot.position.z);
     const alt = Math.max(0, bot.position.y - chao);
     sombra.scale.setScalar(Math.max(0.25, 1 - alt * 0.08));
@@ -602,12 +670,13 @@ function criarMundo() {
       camAlvo.set(a.x - lado * 3.2 + mira.x * 0.6, a.y + 4.6 + mira.y * 0.4, a.z + 11.5);
       olharAlvo.set(a.x, (estado === "queda" && tq < 1.35) ? a.y + 7.2 : a.y + 3.2, a.z - 0.6);
     } else {
-      const b = bot.position;
-      const inicio = MathUtils.clamp(1 - t / 0.5, 0, 1);        // no começo, mostra o logo de frente
-      camAlvo.set(b.x * 0.5 + mira.x * 1.1, 3.1 + inicio * 3.6 + mira.y * 0.5, b.z + 8.6 + inicio * 2.4);
-      olharAlvo.set(b.x * 0.7 + mira.x * 0.6, 1.3 + inicio * 4.4, b.z - 5 * (1 - inicio) - inicio * 3);
+      const b = estado === "chegada" ? ORIGEM : bot.position;
+      const inicio = estado === "chegada" ? 1 : MathUtils.clamp(1 - t / 0.5, 0, 1);   // no começo, mostra a nave e o robô
+      camAlvo.set(b.x * 0.5 + mira.x * 1.1, 3.1 + inicio * 6.2 + mira.y * 0.5, b.z + 8.6 + inicio * 4.4);
+      // celular em pé: o título ocupa a metade de baixo, então a abertura olha mais para baixo (nave e robô sobem na tela)
+      olharAlvo.set(b.x * 0.7 + mira.x * 0.6, 1.3 + inicio * (camera.aspect < 1 ? -2.6 : 2.2), b.z - 5 * (1 - inicio) - inicio * 2.5);
     }
-    camera.position.lerp(camAlvo, Math.min(1, dt * (estado === "livre" ? 5 : 2.6)));
+    camera.position.lerp(camAlvo, Math.min(1, dt * (estado === "livre" || estado === "chegada" ? 5 : 2.6)));
     olhar.lerp(olharAlvo, Math.min(1, dt * 4));
     if (tremor > 0) {
       tremor = Math.max(0, tremor - dt);
@@ -616,7 +685,7 @@ function criarMundo() {
     }
     camera.lookAt(olhar);
     // abertura: em tela larga, empurra o logo para a direita (o título fica à esquerda)
-    const desloc = largo && estado === "livre" ? MathUtils.clamp(1 - t / 0.6, 0, 1) * 0.2 : 0;
+    const desloc = largo && (estado === "livre" || estado === "chegada") ? (estado === "chegada" ? 1 : MathUtils.clamp(1 - t / 0.6, 0, 1)) * 0.2 : 0;
     if (Math.abs(desloc - deslocAtual) > 0.001) {
       deslocAtual = desloc;
       if (desloc) camera.setViewOffset(innerWidth, innerHeight, -innerWidth * desloc, 0, innerWidth, innerHeight);
@@ -636,6 +705,8 @@ function criarMundo() {
     renderer.render(cena, camera);
   }
   lerRolagem(); t = alvoT;
+  if (t < 0.25) { estado = "chegada"; tq = 0; naRota(0, plataforma.position); }   // abriu no topo: a nave chega voando
+  camera.position.set(0, 9.3, 13);
   requestAnimationFrame(quadro);
 
   return {
