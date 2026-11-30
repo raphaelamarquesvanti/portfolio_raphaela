@@ -122,18 +122,22 @@
 
     /* ===== estilo 3D ===== */
     .cena { position: fixed; inset: 0; z-index: 0; pointer-events: none; perspective: 900px; }
-    .orbe { position: absolute; border-radius: 50%; box-shadow: 0 30px 50px rgba(106, 14, 7, .25); }
-    .orbe--rosa { width: 150px; height: 150px; left: 6%; top: 18%; background: radial-gradient(circle at 32% 28%, #fff 0 4%, #f39bc4 12%, var(--rosa) 45%, #7c0f3f 100%); }
-    .orbe--amarelo { width: 74px; height: 74px; right: 12%; top: 12%; background: radial-gradient(circle at 32% 28%, #fff 0 6%, var(--amarelo) 28%, #e8c95a 75%, #b38a1e 100%); }
-    .orbe--vinho { width: 110px; height: 110px; right: 7%; bottom: 14%; background: radial-gradient(circle at 32% 28%, #fff 0 4%, #c0544b 14%, var(--vinho) 55%, #2a0502 100%); }
-    .orbe--claro { width: 52px; height: 52px; left: 14%; bottom: 18%; background: radial-gradient(circle at 32% 28%, #fff 0 8%, #f2c2e2 26%, var(--rosa-claro) 60%, #9b4a80 100%); }
-    .anel { position: absolute; right: 18%; top: 46%; width: 120px; height: 120px; border-radius: 50%; transform: rotateX(62deg) rotateZ(-20deg);
-      background: radial-gradient(circle, transparent 0 38%, #7c0f3f 39%, var(--rosa) 47%, #f7a8cc 52%, var(--rosa) 58%, #7c0f3f 66%, transparent 67%);
-      filter: drop-shadow(0 18px 14px rgba(106, 14, 7, .3)); }
-    .pilula { position: absolute; left: 9%; top: 58%; width: 120px; height: 46px; border-radius: 999px; transform: rotate(-28deg);
-      background: linear-gradient(180deg, #fff9 0 8%, transparent 30%), linear-gradient(90deg, var(--amarelo) 0 50%, var(--rosa-claro) 50%);
-      box-shadow: inset 0 -10px 16px rgba(106, 14, 7, .25), 0 22px 30px rgba(106, 14, 7, .22); }
-
+    .obj { position: absolute; filter: drop-shadow(0 18px 16px rgba(106, 14, 7, .3)); }
+    .obj--coracao { left: 6%; top: 8%; width: 104px; transform: rotate(-12deg); }
+    .obj--flor { left: 8%; top: 52%; width: 104px; transform: rotate(8deg); }
+    .obj--coracao2 { left: 20%; top: 88%; width: 46px; transform: rotate(14deg); }
+    .obj--estrela { right: 7%; top: 6%; width: 96px; transform: rotate(10deg); }
+    .obj--brilho { right: 9%; top: 52%; width: 80px; }
+    .obj--brilho2 { right: 21%; top: 30%; width: 40px; transform: rotate(20deg); }
+    .bloco { position: absolute; display: grid; place-items: center; width: 86px; height: 86px; border-radius: 22px; color: var(--off);
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 42%);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -6px 0 rgba(0, 0, 0, .18), 0 10px 0 var(--borda), 0 26px 34px rgba(106, 14, 7, .28); }
+    .bloco svg { width: 50%; height: 50%; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .22)); }
+    .bloco small { position: absolute; bottom: -2.1rem; font: 400 1.15rem/1 var(--f-script); color: var(--vinho); white-space: nowrap; }
+    .bloco--codigo { left: 15%; top: 29%; background-color: var(--rosa); --borda: #8d1a4c; transform: rotate(-10deg); }
+    .bloco--design { left: 13%; top: 72%; background-color: var(--rosa-claro); color: var(--grafite); --borda: #a6538a; transform: rotate(7deg); }
+    .bloco--dados { right: 13%; top: 17%; background-color: var(--vinho); --borda: #3a0602; transform: rotate(8deg); }
+    .bloco--link { right: 12%; top: 74%; background-color: var(--amarelo); color: var(--vinho); --borda: #c9b84a; transform: rotate(-8deg); }
     .titulo { color: var(--grafite); text-shadow: 1px 1px 0 var(--rosa-claro), 2px 2px 0 var(--rosa-claro), 3px 3px 0 var(--rosa), 4px 5px 10px rgba(106, 14, 7, .25); }
     .titulo .script { text-shadow: 2px 2px 0 var(--amarelo), 4px 4px 0 rgba(106, 14, 7, .35); }
     .polaroid { transform: perspective(700px) rotateY(-14deg) rotateX(6deg) rotate(-4deg); }
@@ -149,24 +153,27 @@
     .chamada { box-shadow: 0 10px 0 #4a0904, 0 26px 44px rgba(106, 14, 7, .35); }
 
     @media (prefers-reduced-motion: no-preference) {
-      .orbe, .anel, .pilula { animation: flutua 7s ease-in-out infinite; }
-      .orbe--amarelo { animation-duration: 5.5s; animation-delay: -2s; }
-      .orbe--vinho { animation-duration: 8s; animation-delay: -4s; }
-      .orbe--claro { animation-duration: 6s; animation-delay: -1s; }
-      .anel { animation-name: flutua-anel; animation-duration: 9s; }
-      .pilula { animation-name: flutua-pilula; animation-duration: 8s; }
-      @keyframes flutua { 50% { translate: 0 -18px; } }
-      @keyframes flutua-anel { 50% { transform: rotateX(62deg) rotateZ(10deg); translate: 0 -14px; } }
-      @keyframes flutua-pilula { 50% { transform: rotate(-16deg); translate: 0 -16px; } }
+      .obj, .bloco { animation: flutua 7s ease-in-out infinite; }
+      .bloco--dados, .bloco--design { animation-duration: 6s; animation-delay: -3s; }
+      .bloco--link { animation-duration: 8s; animation-delay: -1s; }
+      .obj--estrela { animation-duration: 6s; animation-delay: -2s; }
+      .obj--flor { animation-duration: 8s; animation-delay: -4s; }
+      .obj--brilho, .obj--brilho2 { animation: brilha 3.2s ease-in-out infinite; }
+      .obj--brilho2 { animation-delay: -1.4s; }
+      .obj--coracao2 { animation-duration: 5.5s; animation-delay: -3s; }
+      @keyframes flutua { 50% { translate: 0 -16px; } }
+      @keyframes brilha { 50% { scale: .78; rotate: 25deg; } }
     }
     @media (max-width: 700px) {
-      .orbe--rosa { width: 64px; height: 64px; left: -26px; top: 26%; }
-      .orbe--amarelo { width: 48px; height: 48px; right: -12px; top: 8%; }
-      .orbe--vinho { width: 54px; height: 54px; right: -22px; bottom: 26%; }
-      .anel { width: 64px; height: 64px; right: -26px; top: 46%; }
-      .pilula { width: 64px; height: 26px; left: -30px; top: auto; bottom: 8%; }
-      .orbe--claro, .orbe--vinho, .anel { display: none; }
-      .orbe--rosa { top: 20%; }
+      .obj--coracao { width: 54px; left: -12px; top: 21%; }
+      .obj--estrela { width: 50px; right: -8px; top: 5%; }
+      .obj--flor { width: 56px; left: -14px; top: auto; bottom: 30%; }
+      .obj--brilho { width: 38px; right: -4px; top: auto; bottom: 40%; }
+      .bloco { width: 46px; height: 46px; border-radius: 13px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), 0 6px 0 var(--borda), 0 14px 18px rgba(106, 14, 7, .25); }
+      .bloco small { display: none; }
+      .bloco--codigo { left: -10px; top: auto; bottom: 6%; } .bloco--link { right: -10px; top: auto; bottom: 14%; }
+      .bloco--dados { right: -12px; top: 30%; }
+      .bloco--design, .obj--brilho2, .obj--coracao2 { display: none; }
     }
   </style>
   <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/portfolio_raphaela"></script>
@@ -176,8 +183,22 @@
   <span class="palavra palavra--2" aria-hidden="true">designer</span>
 
   <div class="cena" aria-hidden="true">
-    <span class="orbe orbe--rosa"></span><span class="orbe orbe--amarelo"></span><span class="orbe orbe--vinho"></span><span class="orbe orbe--claro"></span>
-    <span class="anel"></span><span class="pilula"></span>
+    <svg width="0" height="0" style="position:absolute"><defs>
+      <radialGradient id="gc" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".12" stop-color="#f6b4d3"/><stop offset=".5" stop-color="#ce3073"/><stop offset="1" stop-color="#6a0e07"/></radialGradient>
+      <radialGradient id="gs" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#fffea3"/><stop offset=".7" stop-color="#e6c24a"/><stop offset="1" stop-color="#a5741a"/></radialGradient>
+      <radialGradient id="gp" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#f2c2e2"/><stop offset=".75" stop-color="#d97eb9"/><stop offset="1" stop-color="#8f3d73"/></radialGradient>
+      <radialGradient id="gb" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f6b4d3"/><stop offset="1" stop-color="#ce3073"/></radialGradient>
+    </defs></svg>
+    <svg class="obj obj--coracao" viewBox="0 0 100 100"><path fill="url(#gc)" d="M50 88 14 52C2 40 4 20 20 13c11-5 23 0 30 10 7-10 19-15 30-10 16 7 18 27 6 39Z"/><ellipse cx="30" cy="28" rx="9" ry="5" fill="#fff" opacity=".6" transform="rotate(-30 30 28)"/></svg>
+    <svg class="obj obj--estrela" viewBox="0 0 100 100"><path fill="url(#gs)" stroke="#c99a2e" stroke-width="2" stroke-linejoin="round" d="M50 4 62 36 96 37 69 58 79 92 50 72 21 92 31 58 4 37 38 36Z"/><ellipse cx="40" cy="38" rx="7" ry="4" fill="#fff" opacity=".6" transform="rotate(-30 40 38)"/></svg>
+    <svg class="obj obj--flor" viewBox="0 0 100 100"><g transform="rotate(0 50 50)"><ellipse cx="50" cy="27" rx="17" ry="24" fill="url(#gp)"/></g><g transform="rotate(72 50 50)"><ellipse cx="50" cy="27" rx="17" ry="24" fill="url(#gp)"/></g><g transform="rotate(144 50 50)"><ellipse cx="50" cy="27" rx="17" ry="24" fill="url(#gp)"/></g><g transform="rotate(216 50 50)"><ellipse cx="50" cy="27" rx="17" ry="24" fill="url(#gp)"/></g><g transform="rotate(288 50 50)"><ellipse cx="50" cy="27" rx="17" ry="24" fill="url(#gp)"/></g><circle cx="50" cy="50" r="14" fill="url(#gs)"/><ellipse cx="45" cy="45" rx="4" ry="2.5" fill="#fff" opacity=".6" transform="rotate(-30 45 45)"/></svg>
+    <svg class="obj obj--brilho" viewBox="0 0 100 100"><path fill="url(#gb)" d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z"/></svg>
+    <svg class="obj obj--brilho2" viewBox="0 0 100 100"><path fill="url(#gs)" d="M50 2C54 34 66 46 98 50 66 54 54 66 50 98 46 66 34 54 2 50 34 46 46 34 50 2Z"/></svg>
+    <svg class="obj obj--coracao2" viewBox="0 0 100 100"><path fill="url(#gc)" d="M50 88 14 52C2 40 4 20 20 13c11-5 23 0 30 10 7-10 19-15 30-10 16 7 18 27 6 39Z"/><ellipse cx="30" cy="28" rx="9" ry="5" fill="#fff" opacity=".6" transform="rotate(-30 30 28)"/></svg>
+    <span class="bloco bloco--codigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg><small>código</small></span>
+    <span class="bloco bloco--dados"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.5" height="9" rx="1.2"/><rect x="9.75" y="7" width="4.5" height="14" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></svg><small>dados</small></span>
+    <span class="bloco bloco--design"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 7.5-6 1.8L10.2 18Z"/></svg><small>design</small></span>
+    <span class="bloco bloco--link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><small>links</small></span>
   </div>
 
   <main class="pagina">
