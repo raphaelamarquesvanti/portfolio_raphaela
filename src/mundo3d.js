@@ -75,6 +75,7 @@ function criarMundo() {
     off: 0xf8f7f3, amarelo: 0xfffea3, vinho: 0x6a0e07, bege: 0xe8d9bc
   };
   const GAP = 34;                       // distância entre estações (eixo -Z)
+  const VMAX = 13 / GAP, ACEL = 22 / GAP, FREIO = 16 / GAP;   // corrida: 13 m/s
   const N = estacoes.length;
   const FIM = -(N + 1) * GAP;
 
@@ -289,7 +290,7 @@ function criarMundo() {
   const bot = new Group();
   const branco = new MeshStandardMaterial({ color: COR.off, roughness: 0.3, metalness: 0.05, emissive: COR.off, emissiveIntensity: 0.16 });
   const rosaMat = new MeshStandardMaterial({ color: COR.rosa, roughness: 0.35, emissive: COR.rosa, emissiveIntensity: 0.25 });
-  const vidro = new MeshStandardMaterial({ color: 0x150e10, roughness: 0.08, metalness: 0.6 });
+  const vidro = new MeshStandardMaterial({ color: 0x180f12, roughness: 0.42, metalness: 0.1 });
   const olhoMat = new MeshBasicMaterial({ color: 0xff6fb0, toneMapped: false });
   const corpoBot = new Group(); bot.add(corpoBot);           // tudo que "pula" e inclina
   const tronco = new Mesh(new CapsuleGeometry(0.4, 0.32, 6, 16), branco); tronco.position.y = 0.78; corpoBot.add(tronco);
@@ -298,10 +299,10 @@ function criarMundo() {
   peito.position.set(0, 0.88, 0.405); corpoBot.add(peito);
   const cabeca = new Group(); cabeca.position.y = 1.52; corpoBot.add(cabeca);
   const cranio = new Mesh(new SphereGeometry(0.56, 28, 20), branco); cranio.scale.set(1.18, 0.92, 1); cabeca.add(cranio);
-  const visor = new Mesh(new SphereGeometry(0.5, 28, 20), vidro); visor.scale.set(1.1, 0.72, 0.62); visor.position.z = 0.25; cabeca.add(visor);
+  const visor = new Mesh(new SphereGeometry(0.5, 28, 20), vidro); visor.scale.set(1.08, 0.72, 0.62); visor.position.z = 0.33; cabeca.add(visor);
   const olhos = [];
   for (const x of [-0.19, 0.19]) {
-    const o = new Mesh(new CapsuleGeometry(0.065, 0.12, 4, 10), olhoMat); o.position.set(x, 0.02, 0.55); cabeca.add(o); olhos.push(o);
+    const o = new Mesh(new CapsuleGeometry(0.075, 0.13, 4, 12), olhoMat); o.position.set(x, 0.02, 0.64); cabeca.add(o); olhos.push(o);
   }
   for (const x of [-0.66, 0.66]) {                         // "orelhas" rosa
     const f = new Mesh(new CylinderGeometry(0.16, 0.16, 0.12, 20), rosaMat); f.rotation.z = Math.PI / 2; f.position.x = x; cabeca.add(f);
@@ -309,14 +310,15 @@ function criarMundo() {
   const antena = new Mesh(new CylinderGeometry(0.025, 0.025, 0.42, 8), rosaMat); antena.position.set(0.18, 0.62, 0); antena.rotation.z = -0.25; cabeca.add(antena);
   const estrela = new Mesh(new OctahedronGeometry(0.11), new MeshBasicMaterial({ color: COR.amarelo, toneMapped: false }));
   estrela.position.set(0.24, 0.86, 0); cabeca.add(estrela);
-  function membro(comp, x, y) {
-    const pivo = new Group(); pivo.position.set(x, y, 0);
+  function membro(comp, x, y, pe) {
+    const pivo = new Group(); pivo.position.set(x, y, 0); pivo.userData.y0 = y;
     const m = new Mesh(new CapsuleGeometry(0.12, comp, 4, 10), branco); m.position.y = -comp / 2 - 0.05; pivo.add(m);
-    const ponta = new Mesh(new SphereGeometry(0.15, 12, 10), rosaMat); ponta.position.y = -comp - 0.14; pivo.add(ponta);
+    const ponta = new Mesh(new SphereGeometry(0.15, 14, 10), rosaMat); ponta.position.y = -comp - 0.14; pivo.add(ponta);
+    if (pe) { ponta.scale.set(1.05, 0.72, 1.45); ponta.position.z = 0.06; }   // bota
     corpoBot.add(pivo); return pivo;
   }
   const bracoE = membro(0.3, -0.5, 1.0), bracoD = membro(0.3, 0.5, 1.0);
-  const pernaE = membro(0.2, -0.19, 0.42), pernaD = membro(0.2, 0.19, 0.42);
+  const pernaE = membro(0.2, -0.19, 0.42, true), pernaD = membro(0.2, 0.19, 0.42, true);
   const jatos = [];
   for (const p of [pernaE, pernaD]) {
     const j = new Mesh(new ConeGeometry(0.13, 0.6, 12, 1, true), new MeshBasicMaterial({ color: COR.amarelo, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
@@ -385,7 +387,8 @@ function criarMundo() {
   /* ---------- animação ---------- */
   const tmp = new Vector3(), casaQ = new Vector3(), alvoPlat = new Vector3(), camAlvo = new Vector3(), olharAlvo = new Vector3(), olhar = new Vector3(0, 1.5, -5);
   const o3 = new Object3D();
-  let ultimo = performance.now(), parado = 0, fase = 0, rodando = true, pausado = false, piscar = 3;
+  let mediaDt = 0.016, leve = false; const tInicio = performance.now() / 1000;
+  let ultimo = performance.now(), parado = 0, fase = 0, velT = 0, rodando = true, pausado = false, piscar = 3;
   const ease = (x) => 1 - Math.pow(1 - x, 3);
 
   function posicaoLivre(tt) {
@@ -408,28 +411,40 @@ function criarMundo() {
     if (document.hidden) { ultimo = agora; return; }
     const dt = Math.min(0.05, (agora - ultimo) / 1000); ultimo = agora;
     const tempo = agora / 1000;
+    // computador lento: baixa a resolução do 3D uma vez (o clique e a rolagem continuam leves)
+    mediaDt = mediaDt * 0.95 + dt * 0.05;
+    if (!leve && tempo - tInicio > 3 && mediaDt > 0.028) {
+      leve = true; renderer.setPixelRatio(1); redimensionar();
+    }
 
-    const tAntes = t;
-    t += (alvoT - t) * Math.min(1, dt * 4.2);
-    const vel = (t - tAntes) / Math.max(dt, 1e-3);           // "estações por segundo"
-    const correndo = Math.min(1, Math.abs(vel) * 1.6);
-    parado = correndo > 0.05 ? 0 : parado + dt;
+    // o robô persegue a rolagem com aceleração e velocidade máxima de corrida
+    const falta = alvoT - t, dist = Math.abs(falta);
+    const vMax = Math.min(VMAX, Math.sqrt(2 * FREIO * dist));  // freia antes de chegar
+    const vAlvo = Math.sign(falta) * vMax;
+    velT += MathUtils.clamp(vAlvo - velT, -ACEL * dt, ACEL * dt);
+    if (dist < 0.002 && Math.abs(velT) < 0.02) { velT = 0; t = alvoT; } else t += velT * dt;
+    const vel = velT;                                         // "estações por segundo"
+    const rapidez = Math.abs(vel) * GAP;                      // metros por segundo
+    const correndo = MathUtils.smoothstep(rapidez, 0.15, 2.2);
+    parado = rapidez > 0.15 ? 0 : parado + dt;
 
     // HUD
     if (medidor) medidor.textContent = String(Math.round(t * GAP)).padStart(3, "0");
     pontosHud.forEach((p, i) => p.classList.toggle("ativo", Math.abs(t - (i + 1)) < 0.5));
 
     // ---- robô ----
-    fase += dt * (4 + correndo * 9);
+    const corrida = MathUtils.smoothstep(rapidez, 5, 10);
+    const passada = 0.55 + corrida * 0.45;                    // metros por passo
+    fase += Math.min(rapidez * dt / passada * Math.PI, dt * 20);
     let alvoRot = Math.PI;                                    // costas para a câmera (andando para dentro)
-    let pulo = 0, bracoAlto = 0;
+    let pulo = 0, bracoAlto = 0, noChao = false;
 
     if (estado === "livre") {
       const p = posicaoLivre(t);
       bot.position.x += (p.x - bot.position.x) * Math.min(1, dt * 6);
       bot.position.z = p.z;
       bot.position.y = p.y;
-      pulo = bot.position.y < 0.01 ? Math.abs(Math.sin(fase)) * 0.22 * correndo : 0;
+      noChao = bot.position.y < 0.01;
       if (bot.position.y > 0.01 && t >= 0.12) bracoAlto = 1;
       if (parado > 1.1) alvoRot = 0;                           // parou: vira e acena para você
       if (vel < -0.05) alvoRot = 0;                            // voltando: vem de frente
@@ -486,7 +501,7 @@ function criarMundo() {
       bot.position.z = MathUtils.lerp(origemQueda.z, p.z, u);
       bot.position.y = MathUtils.lerp(origemQueda.y, p.y, u) + Math.sin(u * Math.PI) * 1.6;
       bracoAlto = 1;
-      if (tq > 0.8) { estado = "livre"; t = alvoT; }
+      if (tq > 0.8) { estado = "livre"; t = alvoT; velT = 0; }
     }
     if (estado !== "queda") {
       // depois que o robô pula, o logo sobe para o céu e sai do caminho da câmera
@@ -502,15 +517,26 @@ function criarMundo() {
     // virar, pular, membros
     let dr = alvoRot - bot.rotation.y; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
     bot.rotation.y += dr * Math.min(1, dt * 7);
-    corpoBot.position.y = pulo;
-    corpoBot.rotation.x = estado === "livre" ? -0.18 * correndo * Math.sign(vel || 1) * (alvoRot ? 1 : -1) : 0;
-    const balanco = Math.sin(fase) * 0.9 * correndo;
-    pernaE.rotation.x = balanco; pernaD.rotation.x = -balanco;
+    // ciclo de caminhada: perna que vai à frente sobe o joelho, braço oposto balança,
+    // o corpo sobe quando as pernas se cruzam e ginga de um lado para o outro
+    const amp = noChao ? correndo : 0;
+    const sn = Math.sin(fase), cs = Math.cos(fase);
+    const abre = (0.6 + corrida * 0.35) * amp;
+    pernaE.rotation.x = -sn * abre; pernaD.rotation.x = sn * abre;
+    pernaE.position.y = pernaE.userData.y0 + Math.max(0, cs) * (0.12 + corrida * 0.1) * amp;
+    pernaD.position.y = pernaD.userData.y0 + Math.max(0, -cs) * (0.12 + corrida * 0.1) * amp;
+    const respira = estado === "livre" && !amp ? Math.sin(tempo * 2.2) * 0.015 : 0;
+    corpoBot.position.y = pulo + respira + Math.abs(cs) * (0.06 + corrida * 0.14) * amp;
+    corpoBot.rotation.z = sn * (0.09 - corrida * 0.04) * amp;
+    corpoBot.rotation.y = sn * 0.1 * amp;
+    corpoBot.rotation.x = (0.08 + corrida * 0.2) * amp;           // inclina para frente ao andar
+    cabeca.rotation.z = -corpoBot.rotation.z * 0.6;                // a cabeça compensa a ginga
     const aceno = estado === "livre" && parado > 1.4 ? Math.sin(tempo * 9) * 0.5 : 0;
-    bracoE.rotation.x = MathUtils.lerp(-balanco, Math.PI * 0.92, bracoAlto);
-    bracoD.rotation.x = MathUtils.lerp(balanco, Math.PI * 0.92, bracoAlto);
-    bracoD.rotation.z = aceno ? 2.6 + aceno : MathUtils.lerp(0, 0.35, bracoAlto);
-    bracoE.rotation.z = MathUtils.lerp(0, -0.35, bracoAlto);
+    const balancoB = sn * (0.75 + corrida * 0.5) * amp;
+    bracoE.rotation.x = MathUtils.lerp(balancoB - corrida * 0.3 * amp, Math.PI * 0.92, bracoAlto);
+    bracoD.rotation.x = MathUtils.lerp(-balancoB - corrida * 0.3 * amp, Math.PI * 0.92, bracoAlto);
+    bracoD.rotation.z = aceno ? 2.6 + aceno : MathUtils.lerp(0.12 * amp + corrida * 0.2, 0.35, bracoAlto);
+    bracoE.rotation.z = MathUtils.lerp(-0.12 * amp - corrida * 0.2, -0.35, bracoAlto);
     cabeca.rotation.y = estado === "livre" && parado > 1.1 ? mira.x * 0.5 : 0;
     cabeca.rotation.x = estado === "queda" && tq > 0.95 && tq < 1.35 ? 0.45 : -mira.y * 0.2;
     piscar -= dt;
