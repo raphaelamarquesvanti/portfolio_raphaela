@@ -476,6 +476,10 @@ html:not(.js) .revela { opacity: 1; transform: none; }
 .polaroids:hover .polaroid--3 { transform: rotate(0) scale(1.04); }
 .fita--polaroid { left: 42%; top: 49.6%; width: 110px; height: 30px; padding: 0; z-index: 3; transform: rotate(-6deg); background: rgba(255, 254, 163, .75); }
 .fita--polaroid::before, .fita--polaroid::after { display: none; }
+.fita--polaroid { display: none; }
+.polaroid::before { content: ""; position: absolute; z-index: 3; left: 50%; top: -14px; width: 42%; height: 28px; background: rgba(255, 254, 163, .78); box-shadow: 0 2px 6px rgba(51, 45, 45, .15); transform: translateX(-50%) rotate(-4deg); }
+.polaroid--2::before { transform: translateX(-50%) rotate(5deg); }
+.polaroid--3::before { transform: translateX(-50%) rotate(-2deg); }
 .sobre__assinatura { position: absolute; z-index: 4; right: -6%; bottom: -10%; width: 58%; transform: rotate(-6deg); }
 
 .trajetoria { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; margin-top: 2rem; }
