@@ -314,7 +314,8 @@ function criarMundo() {
   const casaPlataforma = new Vector3(0, 5.2, -3.2);
   plataforma.position.copy(casaPlataforma);
   cena.add(plataforma);
-  const TOPO_PLAT = 0.5;                      // altura do convés (em cima das letras) em relação ao centro da nave
+  const PE = 0.38;                            // a bota fica PE abaixo da origem do robô: assim pisa na passarela e nas ilhas
+  const TOPO_PLAT = 0.5 + PE;                      // altura do convés (em cima das letras) em relação ao centro da nave
   const INCLINA_NAVE = 0.42;                  // parada no alto, a nave inclina o convés para a câmera (dá para ler o logo)
 
   // feixe de luz que "puxa" o robô para o logo
@@ -608,7 +609,7 @@ function criarMundo() {
     pernaE.position.y = pernaE.userData.y0 + Math.max(0, cs) * (0.12 + corrida * 0.1) * amp;
     pernaD.position.y = pernaD.userData.y0 + Math.max(0, -cs) * (0.12 + corrida * 0.1) * amp;
     const respira = estado === "livre" && !amp ? Math.sin(tempo * 2.2) * 0.015 : 0;
-    corpoBot.position.y = pulo + respira + Math.abs(cs) * (0.06 + corrida * 0.14) * amp;
+    corpoBot.position.y = -PE + pulo + respira + Math.abs(cs) * (0.06 + corrida * 0.14) * amp;
     corpoBot.rotation.z = sn * (0.09 - corrida * 0.04) * amp;
     corpoBot.rotation.y = sn * 0.1 * amp;
     corpoBot.rotation.x = (0.08 + corrida * 0.2) * amp;           // inclina para frente ao andar
