@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central dos Sistemas · por dentro · Rapha Vanti</title>
+  <meta name="description" content="Como funciona por dentro a Central dos Sistemas, o sistema de gerenciamento da Rapha Vanti, desenvolvido por Raphaela Vanti.">
+  <meta name="theme-color" content="#332d2d">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/apresentacao.css">
+  <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/portfolio_raphaela"></script>
+</head>
+<body class="apres-body">
+  <div class="fundo" aria-hidden="true">
+    <div class="fundo__aurora"></div>
+    <div class="fundo__grid"></div>
+    <div class="fundo__reticula"></div>
+    <div class="fundo__ruido"></div>
+  </div>
+
+  <header class="apres-topo">
+    <a class="apres-voltar" href="../sistemas.html">← sistemas</a>
+    <span class="apres-titulo">Central dos Sistemas · <b>por dentro</b></span>
+    <span class="apres-contagem" aria-live="polite"><b id="slide-atual">01</b> / <span id="slide-total">09</span></span>
+  </header>
+
+  <main class="slides" id="slides" tabindex="0" aria-roledescription="apresentação" aria-label="Apresentação da Central dos Sistemas">
+
+    <!-- 1 · CAPA -->
+    <section class="slide slide--capa" aria-label="Capa">
+      <div class="capa">
+        <p class="rotulo"><span class="pisca">▍</span> case · gestão interna · no ar</p>
+        <h1 class="capa__titulo">
+          <span class="glitch" data-text="Central">Central</span>
+          <span class="vazado" data-text="dos Sistemas">dos Sistemas</span>
+        </h1>
+        <p class="capa__sub">Como funciona, por dentro, o sistema de gerenciamento da <b>Rapha Vanti</b>: um painel que acompanha todos os meus sistemas num lugar só.</p>
+        <div class="capa__acoes">
+          <a class="botao botao--neon" href="https://sistema.raphavanti.com.br" target="_blank" rel="noopener">Acessar o sistema ↗</a>
+          <button class="botao botao--vidro" type="button" data-ir="1">Começar →</button>
+        </div>
+        <ul class="capa__fatos">
+          <li><b>6 h</b><span>busca de sistemas novos</span></li>
+          <li><b>0</b><span>cookies no medidor</span></li>
+          <li><b>1</b><span>login, só o meu</span></li>
+        </ul>
+      </div>
+      <p class="dica">use ← → do teclado ou arraste para o lado</p>
+    </section>
+
+    <!-- 2 · O PROBLEMA -->
+    <section class="slide" aria-label="O problema">
+      <div class="centro">
+        <p class="rotulo">// 01 · o problema</p>
+        <h2 class="titulo-slide">Cada sistema num <span class="script">canto</span></h2>
+        <p class="texto-slide texto-slide--centro">Cada sistema meu tem o próprio banco, numa conta diferente, e mora num lugar: GitHub, Supabase, Render, Cloudflare, Brevo. Para saber se estava tudo bem, era abrir aba por aba.</p>
+        <ul class="lista-x" style="max-width:44rem;margin-inline:auto">
+          <li>Quantas pessoas usam cada sistema? Só olhando banco por banco</li>
+          <li>Banco grátis pausado ou perto do limite, descoberto tarde</li>
+          <li>Conta grátis da Brevo some depois de meses sem uso</li>
+          <li>Tokens vencendo sem aviso; publicação que falhou sem ninguém ver</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · A IDEIA -->
+    <section class="slide" aria-label="A ideia central">
+      <div class="centro">
+        <p class="rotulo">// 02 · a ideia central</p>
+        <h2 class="titulo-slide">Um painel que <span class="script">pergunta</span> por mim</h2>
+        <p class="texto-slide texto-slide--centro">A Central conversa com cada serviço pela API oficial e junta as respostas numa tela só. Ela descobre sozinha qual banco é de qual sistema, lendo o código no GitHub.</p>
+        <div class="arq" data-ligacoes="1-0,1-2,1-3,1-4">
+          <div class="arq__no" style="--x:2%;--y:6%"><small>código</small>GitHub<br><em>repositórios, Actions, alertas</em></div>
+          <div class="arq__no arq__no--forte" style="--x:36%;--y:38%"><small>render · sistema.raphavanti</small>Central dos Sistemas<br><em>Node.js + Express</em></div>
+          <div class="arq__no" style="--x:76%;--y:2%"><small>bancos</small>Supabase<br><em>uso, saúde, avisos</em></div>
+          <div class="arq__no" style="--x:78%;--y:44%"><small>publicação</small>Render e Cloudflare<br><em>deploy no ar ou falhou</em></div>
+          <div class="arq__no" style="--x:4%;--y:74%"><small>nos sites</small>medidor r.js<br><em>visitas e erros, sem cookies</em></div>
+          <span class="arq__rotulo" style="--x:22%;--y:56%">só tokens de leitura</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · TELA DASHBOARD -->
+    <section class="slide" aria-label="Tela: Dashboard">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 03 · tela · dashboard</p>
+          <h2 class="titulo-slide">Quem usa, <span class="script">quanto e quando</span></h2>
+          <p class="texto-slide">Pessoas ativas hoje, em 7 e em 30 dias, cadastros novos e o ranking de qual sistema é mais usado. Dá para comparar períodos de 7, 30, 90 dias e 1 ano.</p>
+          <ul class="lista-ok">
+            <li>Visitantes, tempo médio, horário de pico e origem</li>
+            <li>Conversão: cadastros novos ÷ visitantes</li>
+            <li>Celular × computador e páginas mais vistas</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela Dashboard com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>sistema.raphavanti.com.br</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Central</b><u>Dashboard</u><span>Sistemas</span><span>Raio-X</span><span>Alertas</span><span>Brevo</span><span>Importar do GitHub</span></nav>
+            <div class="ct__corpo">
+              <h3>Dashboard <span class="ct__selo">30 dias</span></h3>
+              <div class="ct__cartoes">
+                <div class="ct__cartao"><small>Usaram hoje</small><b>14</b></div>
+                <div class="ct__cartao"><small>Ativos 30 dias</small><b>86</b></div>
+                <div class="ct__cartao"><small>Visitantes</small><b>412</b></div>
+                <div class="ct__cartao"><small>Conversão</small><b>6%</b></div>
+              </div>
+              <h4>Mais usados</h4>
+              <div class="ct__barras">
+                <span style="--v:82%">Sistema A</span><span style="--v:55%">Sistema B</span><span style="--v:30%">Sistema C</span>
+              </div>
+              <h4>Origem das visitas</h4>
+              <div class="ct__linha"><span>google.com</span><b>41%</b></div>
+              <div class="ct__linha"><span>direto</span><b>33%</b></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 · RAIO-X -->
+    <section class="slide" aria-label="Tela: Raio-X">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 04 · tela · raio-x</p>
+          <h2 class="titulo-slide">O que está errado <span class="script">e como resolver</span></h2>
+          <p class="texto-slide">Cada sistema tem um raio-X com duas listas: erros encontrados e melhorias possíveis, por prioridade. Cada item diz o que é, como resolver e leva ao arquivo, à linha ou à página certa.</p>
+          <ul class="lista-ok">
+            <li>Chave secreta no código e tabela sem RLS</li>
+            <li>Automação com falha e biblioteca vulnerável</li>
+            <li>Site lento, sem HTTPS ou sem cabeçalhos de segurança</li>
+            <li>Nota de saúde de 0 a 100 para comparar</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela Raio-X com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>sistema.raphavanti.com.br/raio-x</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Central</b><span>Dashboard</span><span>Sistemas</span><u>Raio-X</u><span>Alertas</span><span>Brevo</span><span>Importar do GitHub</span></nav>
+            <div class="ct__corpo">
+              <h3><span class="ct__nota">82</span> Sistema A</h3>
+              <h4>Erros encontrados</h4>
+              <div class="ct__linha"><span>Tabela sem RLS na migration<small>ative o RLS e crie as políticas · supabase/migrations</small></span><i class="ct__selo ct__selo--alta">alta</i></div>
+              <div class="ct__linha"><span>Automação de testes falhou<small>abra a última execução no GitHub Actions</small></span><i class="ct__selo">média</i></div>
+              <h4>Melhorias possíveis</h4>
+              <div class="ct__linha"><span>Falta o .env.example<small>ajuda quem for rodar o projeto</small></span><i class="ct__selo ct__selo--ok">baixa</i></div>
+              <div class="ct__linha"><span>Sem prévia no WhatsApp<small>inclua og:image no site</small></span><i class="ct__selo ct__selo--ok">baixa</i></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 · ALERTAS -->
+    <section class="slide" aria-label="Tela: Alertas e prazos">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 05 · tela · alertas</p>
+          <h2 class="titulo-slide">Nada vence <span class="script">sem aviso</span></h2>
+          <p class="texto-slide">A Central conta os dias do que pode sumir ou parar e avisa antes, com tempo de agir.</p>
+          <ul class="lista-ok">
+            <li>Banco pausado, com botão para reativar, e espaço perto do limite grátis</li>
+            <li>Contagem da Brevo, com o botão "Entrei hoje"</li>
+            <li>Tokens: aviso com 30 e com 7 dias</li>
+            <li>Publicação que falhou no Render ou na Cloudflare</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela Alertas com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>sistema.raphavanti.com.br/alertas</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Central</b><span>Dashboard</span><span>Sistemas</span><span>Raio-X</span><u>Alertas</u><span>Brevo</span><span>Importar do GitHub</span></nav>
+            <div class="ct__corpo">
+              <h3>Alertas</h3>
+              <div class="ct__linha"><span>Banco do Sistema C pausado<small>sem uso há 7 dias no plano grátis</small></span><i class="ct__selo ct__selo--alta">reativar</i></div>
+              <div class="ct__linha"><span>Token do GitHub vence em 7 dias<small>gere outro e cole no .env</small></span><i class="ct__selo ct__selo--alta">renovar</i></div>
+              <div class="ct__linha"><span>Brevo do Sistema B: faltam 21 dias<small>entre na conta e clique em "Entrei hoje"</small></span><i class="ct__selo">prazo</i></div>
+              <div class="ct__linha"><span>Última publicação do Sistema A<small>Cloudflare · deu certo</small></span><i class="ct__selo ct__selo--ok">ok</i></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7 · MEDIDOR -->
+    <section class="slide" aria-label="Medidor de visitas">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 06 · medidor de visitas</p>
+          <h2 class="titulo-slide">Uma linha <span class="script">em cada site</span></h2>
+          <p class="texto-slide">Quem só abre um site não deixa registro no banco. Por isso a Central tem um medidor próprio e leve: uma linha no &lt;head&gt; de cada sistema, que conta visitas, páginas, tempo de uso e os erros de JavaScript que aparecem para as pessoas de verdade.</p>
+          <ul class="lista-ok">
+            <li>Funciona em site estático e em React (conta troca de página)</li>
+            <li>Códigos no endereço viram ":id" e nenhum registro é identificado</li>
+            <li>Robôs são ignorados</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação do medidor no painel com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>sistema.raphavanti.com.br</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Central</b><u>Dashboard</u><span>Sistemas</span><span>Raio-X</span><span>Alertas</span><span>Brevo</span><span>Importar do GitHub</span></nav>
+            <div class="ct__corpo">
+              <h3>Instalar o medidor</h3>
+              <div class="ct__linha"><span>Sistema A</span><i class="ct__selo ct__selo--ok">recebendo dados</i></div>
+              <div class="ct__codigo">&lt;script defer src="https://sistema.raphavanti.com.br/r.js" data-app="…"&gt;&lt;/script&gt;</div>
+              <div class="ct__linha"><span>Sistema B</span><i class="ct__selo">ainda não instalado</i></div>
+              <div class="ct__codigo">&lt;script defer src="https://sistema.raphavanti.com.br/r.js" data-app="…"&gt;&lt;/script&gt;</div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8 · SEGURANÇA -->
+    <section class="slide" aria-label="Segurança e LGPD">
+      <div class="centro">
+        <p class="rotulo">// 07 · segurança e LGPD</p>
+        <h2 class="titulo-slide">Fechada <span class="script">por padrão</span></h2>
+        <div class="grade-seg">
+          <div class="seg"><b>Um login só</b><p>Usuário e senha guardada como hash. Sem cadastro público.</p></div>
+          <div class="seg"><b>Sessão curta</b><p>Expira em 12 horas, ou 30 dias se eu marcar "manter conectada".</p></div>
+          <div class="seg"><b>Dados num cofre</b><p>Ficam num schema próprio do Supabase, fechado para a API pública.</p></div>
+          <div class="seg"><b>Segredos fora do código</b><p>Tokens ficam nas variáveis do servidor, nunca no Git.</p></div>
+          <div class="seg"><b>Cabeçalhos de segurança</b><p>CSP que só aceita arquivos do próprio sistema e bloqueio de iframe.</p></div>
+          <div class="seg"><b>Medidor sem cookies</b><p>Não guarda IP: o visitante vira um código que muda todo dia.</p></div>
+          <div class="seg"><b>Prazo de guarda</b><p>Visitas guardadas por 400 dias, depois saem.</p></div>
+          <div class="seg"><b>Testes automáticos</b><p>Cofre de segredos, leitura dos dados e servidor têm testes.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · FIM -->
+    <section class="slide slide--fim" aria-label="Encerramento">
+      <div class="centro">
+        <p class="rotulo">// fim</p>
+        <h2 class="titulo-slide titulo-slide--grande">Todos os sistemas, <span class="script">uma tela</span>.</h2>
+        <ul class="tags tags--centro" aria-label="Tecnologias">
+          <li>Node.js</li><li>Express</li><li>Supabase</li><li>HTML · CSS · JS</li><li>APIs GitHub · Render · Cloudflare · Brevo</li><li>Render</li>
+        </ul>
+        <div class="capa__acoes capa__acoes--centro">
+          <a class="botao botao--neon" href="https://sistema.raphavanti.com.br" target="_blank" rel="noopener">Acessar o sistema ↗</a>
+          <a class="botao botao--vidro botao--wpp" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vi%20o%20sistema%20Central%20dos%20Sistemas%20no%20seu%20portf%C3%B3lio%20e%20quero%20conhecer%20mais%20ou%20desenvolver%20um%20sistema%20igual." target="_blank" rel="noopener">Quero um sistema assim</a>
+        </div>
+        <p class="nota">O acesso ao sistema é restrito. As telas desta apresentação foram recriadas com dados fictícios.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controles" aria-label="Navegação da apresentação">
+    <button type="button" class="controle" id="anterior" aria-label="Slide anterior">←</button>
+    <div class="pontos" id="pontos"></div>
+    <button type="button" class="controle" id="proximo" aria-label="Próximo slide">→</button>
+  </nav>
+  <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
+
+  <script src="../js/apresentacao.js" defer></script>
+</body>
+</html>

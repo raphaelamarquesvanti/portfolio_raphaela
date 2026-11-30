@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fechôu Morada · por dentro · Rapha Vanti</title>
+  <meta name="description" content="Como funciona por dentro o Fechôu Morada, CRM para imobiliárias desenvolvido por Raphaela Vanti.">
+  <meta name="theme-color" content="#332d2d">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/apresentacao.css">
+  <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/portfolio_raphaela"></script>
+</head>
+<body class="apres-body">
+  <div class="fundo" aria-hidden="true">
+    <div class="fundo__aurora"></div>
+    <div class="fundo__grid"></div>
+    <div class="fundo__reticula"></div>
+    <div class="fundo__ruido"></div>
+  </div>
+
+  <header class="apres-topo">
+    <a class="apres-voltar" href="../saas.html">← SaaS</a>
+    <span class="apres-titulo">Fechôu Morada · <b>por dentro</b></span>
+    <span class="apres-contagem" aria-live="polite"><b id="slide-atual">01</b> / <span id="slide-total">09</span></span>
+  </header>
+
+  <main class="slides" id="slides" tabindex="0" aria-roledescription="apresentação" aria-label="Apresentação do Fechôu Morada">
+
+    <!-- 1 · CAPA -->
+    <section class="slide slide--capa" aria-label="Capa">
+      <div class="capa">
+        <p class="rotulo"><span class="pisca">▍</span> case · SaaS · imobiliário · em breve</p>
+        <h1 class="capa__titulo">
+          <span class="glitch" data-text="Fechôu">Fechôu</span>
+          <span class="vazado" data-text="Morada">Morada</span>
+        </h1>
+        <p class="capa__sub">Como funciona, por dentro, o CRM para corretores autônomos e pequenas imobiliárias: imóvel, cliente, visita, proposta e comissão no mesmo lugar.</p>
+        <div class="capa__acoes">
+          <a class="botao botao--neon" href="mailto:raphaelamarquesvanti@gmail.com?subject=Quero%20ser%20avisado%20quando%20o%20Fech%C3%B4u%20Morada%20abrir">Avisar-me quando abrir</a>
+          <button class="botao botao--vidro" type="button" data-ir="1">Começar →</button>
+        </div>
+        <ul class="capa__fatos">
+          <li><b>2</b><span>papéis: admin e corretor</span></li>
+          <li><b>30</b><span>fotos por imóvel</span></li>
+          <li><b>1</b><span>espaço isolado por imobiliária</span></li>
+        </ul>
+      </div>
+      <p class="dica">use ← → do teclado ou arraste para o lado</p>
+    </section>
+
+    <!-- 2 · O PROBLEMA -->
+    <section class="slide" aria-label="O problema">
+      <div class="centro">
+        <p class="rotulo">// 01 · o problema</p>
+        <h2 class="titulo-slide">Imobiliária pequena, <span class="script">planilha solta</span></h2>
+        <p class="texto-slide texto-slide--centro">Corretor autônomo e imobiliária pequena costumam ter o imóvel numa planilha, o cliente no WhatsApp e a comissão no caderno. O Fechôu Morada junta tudo num sistema só, por assinatura.</p>
+        <ul class="lista-x" style="max-width:44rem;margin-inline:auto">
+          <li>Lead que chega e ninguém atende a tempo</li>
+          <li>Imóvel sem foto, sem localização, sem dono certo</li>
+          <li>Comissão dividida de cabeça entre captador e vendedor</li>
+          <li>Dados de clientes espalhados, sem controle de quem vê o quê</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · A IDEIA -->
+    <section class="slide" aria-label="A ideia central">
+      <div class="centro">
+        <p class="rotulo">// 02 · a ideia central</p>
+        <h2 class="titulo-slide">Cada imobiliária no <span class="script">seu cofre</span></h2>
+        <p class="texto-slide texto-slide--centro">Várias imobiliárias usam o mesmo sistema, mas o banco separa uma da outra. A imobiliária vem sempre do login, nunca do navegador, e as regras ficam no próprio banco (RLS).</p>
+        <div class="arq" data-ligacoes="0-1,1-2,1-3,1-4">
+          <div class="arq__no" style="--x:2%;--y:36%"><small>navegador</small>Next.js + React<br><em>Tailwind</em></div>
+          <div class="arq__no arq__no--forte" style="--x:36%;--y:34%"><small>supabase</small>Postgres + Auth + RLS</div>
+          <div class="arq__no" style="--x:76%;--y:2%"><small>imobiliária A</small>só vê o que é dela</div>
+          <div class="arq__no" style="--x:78%;--y:40%"><small>imobiliária B</small>só vê o que é dela</div>
+          <div class="arq__no" style="--x:74%;--y:76%"><small>storage privado</small>fotos por link de 1 hora</div>
+          <span class="arq__rotulo" style="--x:20%;--y:28%">login com e-mail ou Google</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · leads">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 03 · tela · leads</p>
+          <h2 class="titulo-slide">Do contato <span class="script">ao fechamento</span></h2>
+          <p class="texto-slide">Os leads chegam pelo site da imobiliária, por planilha CSV ou link XML e entram no funil. O corretor dono do lead pode transferi-lo, e tudo fica no histórico.</p>
+          <ul class="lista-ok">
+            <li>Lead ligado aos imóveis de interesse</li>
+            <li>CPF opcional, validado e sem duplicidade</li>
+            <li>Botão de WhatsApp direto do lead</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela de leads com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>app · leads</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Fechôu Morada</b><span>Painel</span><u>Leads</u><span>Imóveis</span><span>Mapa</span><span>Negociações</span><span>Agenda</span><span>Marketing</span></nav>
+            <div class="ct__corpo">
+              <h3>Leads <span class="ct__selo">funil</span></h3>
+              <div class="ct__cartoes">
+                <div class="ct__cartao"><small>Novos</small><b>9</b></div>
+                <div class="ct__cartao"><small>Em atendimento</small><b>14</b></div>
+                <div class="ct__cartao"><small>Visita marcada</small><b>5</b></div>
+                <div class="ct__cartao"><small>Proposta</small><b>3</b></div>
+              </div>
+              <div class="ct__linha"><span>Cliente A<small>apartamento 2 quartos · veio do site</small></span><i class="ct__selo ct__selo--alta">novo</i></div>
+              <div class="ct__linha"><span>Cliente B<small>casa com quintal · visita sábado</small></span><i class="ct__selo">visita</i></div>
+              <div class="ct__linha"><span>Cliente C<small>proposta enviada</small></span><i class="ct__selo ct__selo--ok">proposta</i></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · imóveis e mapa">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 04 · tela · imóveis e mapa</p>
+          <h2 class="titulo-slide">Imóvel com <span class="script">foto e lugar</span></h2>
+          <p class="texto-slide">Cada imóvel tem captador, proprietário, até 30 fotos e localização marcada no mapa. No mapa aparecem, por padrão, só os imóveis disponíveis.</p>
+          <ul class="lista-ok">
+            <li>Fotos em armazenamento privado, por link temporário</li>
+            <li>Mapa gratuito com Leaflet e OpenStreetMap</li>
+            <li>Proprietário visto só pelo captador e pelo admin</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela de imóveis com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>app · imóveis</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Fechôu Morada</b><span>Painel</span><span>Leads</span><u>Imóveis</u><span>Mapa</span><span>Negociações</span><span>Agenda</span><span>Marketing</span></nav>
+            <div class="ct__corpo">
+              <h3>Imóveis <span class="ct__selo ct__selo--ok">32 disponíveis</span></h3>
+              <div class="ct__linha"><span>Apartamento · Bairro A<small>2 quartos · 8 fotos · captado por Corretor A</small></span><i class="ct__selo ct__selo--ok">disponível</i></div>
+              <div class="ct__linha"><span>Casa · Bairro B<small>3 quartos · 14 fotos</small></span><i class="ct__selo">em negociação</i></div>
+              <div class="ct__linha"><span>Sala comercial · Centro<small>sem foto de capa</small></span><i class="ct__selo ct__selo--alta">completar</i></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · negociações">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 05 · tela · negociações</p>
+          <h2 class="titulo-slide">Comissão <span class="script">sem conta de cabeça</span></h2>
+          <p class="texto-slide">A negociação guarda pagamentos, financiamento e a comissão de cada corretor. A regra de divisão é configurável por imobiliária, inclusive entre captador e vendedor.</p>
+          <ul class="lista-ok">
+            <li>Distrato só pelo admin, e depois não muda mais</li>
+            <li>Caixa da imobiliária com receitas e despesas</li>
+            <li>Relatórios e exportação em CSV e PDF</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação de uma negociação com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>app · negociações</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Fechôu Morada</b><span>Painel</span><span>Leads</span><span>Imóveis</span><span>Mapa</span><u>Negociações</u><span>Agenda</span><span>Marketing</span></nav>
+            <div class="ct__corpo">
+              <h3>Venda · Apartamento Bairro A</h3>
+              <div class="ct__cartoes">
+                <div class="ct__cartao"><small>Valor</small><b>R$ 450 mil</b></div>
+                <div class="ct__cartao"><small>Comissão</small><b>6%</b></div>
+                <div class="ct__cartao"><small>Corretores</small><b>50%</b></div>
+                <div class="ct__cartao"><small>Imobiliária</small><b>50%</b></div>
+              </div>
+              <h4>Divisão entre corretores</h4>
+              <div class="ct__barras"><span style="--v:50%">Captador · 50%</span><span style="--v:50%">Vendedor · 50%</span></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7 · PERSONALIZAÇÃO -->
+    <section class="slide" aria-label="Personalize do seu jeito">
+      <div class="centro">
+        <p class="rotulo">// 06 · personalize do seu jeito</p>
+        <h2 class="titulo-slide">A cara da <span class="script">sua imobiliária</span></h2>
+        <ol class="trilha">
+          <li><b>Cores</b><span>a imobiliária escolhe as cores do sistema e da letra do menu</span></li>
+          <li><b>Contraste</b><span>a tela avisa quando a cor fica difícil de ler</span></li>
+          <li><b>Logo</b><span>logo da imobiliária no sistema</span></li>
+          <li><b>Acessibilidade</b><span>alto contraste e modo para daltonismo</span></li>
+          <li><b>Marketing</b><span>quadro semanal de postagens para a equipe</span></li>
+          <li><b>Agenda</b><span>visitas, tarefas e solicitações num lugar só</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8 · SEGURANÇA -->
+    <section class="slide" aria-label="Segurança e LGPD">
+      <div class="centro">
+        <p class="rotulo">// 07 · segurança e LGPD</p>
+        <h2 class="titulo-slide">Testado <span class="script">no banco</span></h2>
+        <div class="grade-seg">
+          <div class="seg"><b>Isolamento testado</b><p>Testado no banco com usuários de teste: outra imobiliária não lê nem altera nada.</p></div>
+          <div class="seg"><b>Permissão por coluna</b><p>Ninguém troca o próprio papel; a imobiliária vem do login.</p></div>
+          <div class="seg"><b>Código de acesso</b><p>No primeiro acesso de cada aparelho e depois a cada 15 dias.</p></div>
+          <div class="seg"><b>Senha forte</b><p>Mínimo de 8 com maiúscula, minúscula e número, e confirmação de e-mail.</p></div>
+          <div class="seg"><b>Fotos privadas</b><p>Só abrem por link temporário de 1 hora.</p></div>
+          <div class="seg"><b>Exportação mínima</b><p>CPF de leads e proprietários não sai na planilha.</p></div>
+          <div class="seg"><b>Termos e contrato</b><p>Sem aceitar a versão atual, nenhuma tela interna abre.</p></div>
+          <div class="seg"><b>Leads do site</b><p>Chave só cria leads, guardada como resumo, e pode ser trocada.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · FIM -->
+    <section class="slide slide--fim" aria-label="Encerramento">
+      <div class="centro">
+        <p class="rotulo">// fim</p>
+        <h2 class="titulo-slide titulo-slide--grande">Imóvel, cliente e comissão: <span class="script">fechôu</span>.</h2>
+        <ul class="tags tags--centro" aria-label="Tecnologias">
+          <li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Postgres + RLS</li><li>zod</li><li>Leaflet</li>
+        </ul>
+        <div class="capa__acoes capa__acoes--centro">
+          <a class="botao botao--neon" href="mailto:raphaelamarquesvanti@gmail.com?subject=Quero%20ser%20avisado%20quando%20o%20Fech%C3%B4u%20Morada%20abrir">Avisar-me quando abrir</a>
+          <a class="botao botao--vidro botao--wpp" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vi%20o%20SaaS%20Fech%C3%B4u%20Morada%20no%20seu%20portf%C3%B3lio%20e%20quero%20conhecer%20mais%20ou%20desenvolver%20um%20sistema%20igual." target="_blank" rel="noopener">Quero um sistema assim</a>
+        </div>
+        <p class="nota">O Fechôu Morada ainda não está aberto ao público. As telas desta apresentação foram recriadas com dados fictícios.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controles" aria-label="Navegação da apresentação">
+    <button type="button" class="controle" id="anterior" aria-label="Slide anterior">←</button>
+    <div class="pontos" id="pontos"></div>
+    <button type="button" class="controle" id="proximo" aria-label="Próximo slide">→</button>
+  </nav>
+  <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
+
+  <script src="../js/apresentacao.js" defer></script>
+</body>
+</html>

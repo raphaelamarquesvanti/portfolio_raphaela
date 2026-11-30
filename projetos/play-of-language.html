@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play of Language · por dentro · Rapha Vanti</title>
+  <meta name="description" content="Como funciona por dentro o Play of Language, plataforma de jogos de idiomas desenvolvida por Raphaela Vanti.">
+  <meta name="theme-color" content="#332d2d">
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/unbounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/apresentacao.css">
+  <script defer src="https://sistema.raphavanti.com.br/r.js" data-app="raphaelamarquesvanti/portfolio_raphaela"></script>
+</head>
+<body class="apres-body">
+  <div class="fundo" aria-hidden="true">
+    <div class="fundo__aurora"></div>
+    <div class="fundo__grid"></div>
+    <div class="fundo__reticula"></div>
+    <div class="fundo__ruido"></div>
+  </div>
+
+  <header class="apres-topo">
+    <a class="apres-voltar" href="../sistemas.html">← sistemas</a>
+    <span class="apres-titulo">Play of Language · <b>por dentro</b></span>
+    <span class="apres-contagem" aria-live="polite"><b id="slide-atual">01</b> / <span id="slide-total">09</span></span>
+  </header>
+
+  <main class="slides" id="slides" tabindex="0" aria-roledescription="apresentação" aria-label="Apresentação do Play of Language">
+
+    <!-- 1 · CAPA -->
+    <section class="slide slide--capa" aria-label="Capa">
+      <div class="capa">
+        <p class="rotulo"><span class="pisca">▍</span> case · plataforma · educação · no ar</p>
+        <h1 class="capa__titulo">
+          <span class="glitch" data-text="Play of">Play of</span>
+          <span class="vazado" data-text="Language">Language</span>
+        </h1>
+        <p class="capa__sub">Como funciona, por dentro, a plataforma de jogos para crianças, jovens e adultos treinarem idiomas: sozinhos, com amigos ou em sala de aula.</p>
+        <div class="capa__acoes">
+          <a class="botao botao--neon" href="https://playoflanguage.com.br/" target="_blank" rel="noopener">Acessar o sistema ↗</a>
+          <button class="botao botao--vidro" type="button" data-ir="1">Começar →</button>
+        </div>
+        <ul class="capa__fatos">
+          <li><b>100</b><span>níveis por jogo</span></li>
+          <li><b>4</b><span>jogadores por sala</span></li>
+          <li><b>6</b><span>faixas do QECR</span></li>
+        </ul>
+      </div>
+      <p class="dica">use ← → do teclado ou arraste para o lado</p>
+    </section>
+
+    <!-- 2 · A IDEIA -->
+    <section class="slide" aria-label="A ideia">
+      <div class="centro">
+        <p class="rotulo">// 01 · a ideia</p>
+        <h2 class="titulo-slide">Treinar idioma <span class="script">jogando</span></h2>
+        <p class="texto-slide texto-slide--centro">Lista de vocabulário cansa. No Play of Language cada palavra e cada frase viram um jogo, com nível, recompensa e revisão do que errou. A pessoa escolhe o idioma, o nível e o modo: infantil ou jovem/adulto.</p>
+        <ul class="lista-ok" style="max-width:44rem;margin-inline:auto">
+          <li>Inglês, espanhol e francês, com italiano, alemão, japonês e coreano a caminho</li>
+          <li>Modo infantil com mais cor, emojis e frases simples</li>
+          <li>PDF no fim de cada jogo com as respostas certas, as erradas e a lista "para revisar"</li>
+          <li>Tema claro ou escuro, com destaque rosa choque ou verde-limão</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · ARQUITETURA -->
+    <section class="slide" aria-label="Como funciona">
+      <div class="centro">
+        <p class="rotulo">// 02 · como funciona</p>
+        <h2 class="titulo-slide">O servidor é o <span class="script">juiz</span></h2>
+        <p class="texto-slide texto-slide--centro">O navegador mostra o jogo, mas quem sorteia as perguntas, corrige, libera o próximo nível e controla as salas é o servidor. Assim ninguém trapaceia mexendo na tela.</p>
+        <div class="arq" data-ligacoes="0-1,1-2,1-3,4-1">
+          <div class="arq__no" style="--x:2%;--y:36%"><small>navegador</small>React + TypeScript<br><em>os jogos e as telas</em></div>
+          <div class="arq__no arq__no--forte" style="--x:36%;--y:34%"><small>render</small>API Node.js + Express<br><em>Socket.io para as salas</em></div>
+          <div class="arq__no" style="--x:76%;--y:2%"><small>dados</small>banco no Supabase<br><em>contas, partidas, notas</em></div>
+          <div class="arq__no" style="--x:78%;--y:44%"><small>correção</small>gabarito só no servidor</div>
+          <div class="arq__no" style="--x:6%;--y:78%"><small>shared</small>conteúdo e gerador de perguntas<br><em>o mesmo nos dois lados</em></div>
+          <span class="arq__rotulo" style="--x:22%;--y:28%">sessão em cookie httpOnly</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · jogos">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 03 · tela · jogos</p>
+          <h2 class="titulo-slide">Cada palavra <span class="script">vira jogo</span></h2>
+          <p class="texto-slide">Os jogos treinam a mesma coisa de jeitos diferentes: montar pedido no restaurante, fugir do dragão, achar o par, repetir frases em voz alta.</p>
+          <ul class="lista-ok">
+            <li>Restaurante: o cliente pede no idioma e você monta o prato</li>
+            <li>Gato no Labirinto, com estrelas que abrem mini desafios</li>
+            <li>Shadowing: texto frase a frase com áudio e microfone</li>
+            <li>Fuga do Dragão: cada acerto leva os gatos para a saída</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação da tela de jogos com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>playoflanguage.com.br/jogos</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Play of Language</b><span>Painel</span><u>Jogos</u><span>Salas</span><span>Evolução</span><span>Professor</span><span>Conta</span></nav>
+            <div class="ct__corpo">
+              <h3>Jogos <span class="ct__selo">inglês · iniciante</span></h3>
+              <div class="ct__linha"><span>🍕 Restaurante<small>monte o pedido do cliente</small></span><i class="ct__selo">nível 12</i></div>
+              <div class="ct__linha"><span>🐱 Gato no Labirinto<small>estrelas abrem desafios</small></span><i class="ct__selo">nível 7</i></div>
+              <div class="ct__linha"><span>📖 Shadowing<small>ouça e repita frase a frase</small></span><i class="ct__selo ct__selo--ok">novo</i></div>
+              <div class="ct__linha"><span>🐉 Fuga do Dragão<small>acerte para escapar</small></span><i class="ct__selo">nível 3</i></div>
+              <div class="ct__linha"><span>⭐ Quiz de Expressões<small>jogo especial com 3 vidas</small></span><i class="ct__selo ct__selo--alta">especial</i></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · salas">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 04 · tela · salas</p>
+          <h2 class="titulo-slide">Jogar com amigos, <span class="script">sem trapaça</span></h2>
+          <p class="texto-slide">Até 4 jogadores entram na mesma partida da Fuga do Dragão com código e senha. O servidor guarda as respostas, controla o tempo, move gatos e dragões e grava o resultado.</p>
+          <ul class="lista-ok">
+            <li>Senha da sala guardada como hash</li>
+            <li>5 senhas erradas bloqueiam por 10 minutos</li>
+            <li>Limite de mensagens por conexão</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação de uma sala com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>playoflanguage.com.br/salas</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Play of Language</b><span>Painel</span><span>Jogos</span><u>Salas</u><span>Evolução</span><span>Professor</span><span>Conta</span></nav>
+            <div class="ct__corpo">
+              <h3>Sala 4F7K <span class="ct__selo ct__selo--ok">ao vivo</span></h3>
+              <div class="ct__cartoes">
+                <div class="ct__cartao"><small>Jogadores</small><b>3/4</b></div>
+                <div class="ct__cartao"><small>Tempo</small><b>0:42</b></div>
+                <div class="ct__cartao"><small>Acertos</small><b>11</b></div>
+                <div class="ct__cartao"><small>Dragão</small><b>2 casas</b></div>
+              </div>
+              <h4>Placar</h4>
+              <div class="ct__barras"><span style="--v:80%">Jogador A</span><span style="--v:62%">Jogador B</span><span style="--v:41%">Jogador C</span></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="tela · professor">
+      <div class="duas duas--tela">
+        <div>
+          <p class="rotulo">// 05 · tela · professor</p>
+          <h2 class="titulo-slide">A turma <span class="script">num painel</span></h2>
+          <p class="texto-slide">O professor cadastra alunos com senha temporária, conecta alunos pelo código e cria provas, desafios e atividades com texto, múltipla escolha ou resposta escrita.</p>
+          <ul class="lista-ok">
+            <li>Gabarito nunca vai para o navegador do aluno</li>
+            <li>Cada prova só pode ser entregue uma vez</li>
+            <li>Professor só vê os alunos conectados a ele</li>
+          </ul>
+        </div>
+        <figure class="janela janela--escura" aria-label="Recriação do painel do professor com dados fictícios">
+          <div class="janela__barra"><i></i><i></i><i></i><span>playoflanguage.com.br/professor</span></div>
+          <div class="ct">
+            <nav class="ct__menu"><b>Play of Language</b><span>Painel</span><span>Jogos</span><span>Salas</span><span>Evolução</span><u>Professor</u><span>Conta</span></nav>
+            <div class="ct__corpo">
+              <h3>Turma 7º ano</h3>
+              <div class="ct__linha"><span>Prova · passado simples<small>entregue por 18 de 22 alunos</small></span><i class="ct__selo ct__selo--ok">média 7,8</i></div>
+              <div class="ct__linha"><span>Atividade · restaurante<small>prazo sexta-feira</small></span><i class="ct__selo">aberta</i></div>
+              <div class="ct__linha"><span>Desafio · expressões<small>compartilhado com a turma</small></span><i class="ct__selo ct__selo--alta">novo</i></div>
+              <h4>Evolução da turma</h4>
+              <div class="ct__barras"><span style="--v:78%">Vocabulário</span><span style="--v:64%">Frases</span><span style="--v:52%">Escuta</span></div>
+            </div>
+          </div>
+          <figcaption>recriação com dados fictícios</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7 · NIVELAMENTO -->
+    <section class="slide" aria-label="Nivelamento">
+      <div class="centro">
+        <p class="rotulo">// 06 · nivelamento</p>
+        <h2 class="titulo-slide">Nível pelo <span class="script">padrão europeu</span></h2>
+        <p class="texto-slide texto-slide--centro">Os níveis seguem o QECR (A1 a C2), calibrados com perfis oficiais de cada língua, como Cambridge, Instituto Cervantes e Goethe-Institut. É orientação pedagógica, não certificação.</p>
+        <ol class="trilha">
+          <li><b>18 perguntas</b><span>3 de cada faixa, da A1 à C2, em até 8 minutos</span></li>
+          <li><b>Passar na faixa</b><span>acertar 2 de 3</span></li>
+          <li><b>Subir</b><span>a faixa sobe enquanto a pessoa passa</span></li>
+          <li><b>Um tropeço perdoado</b><span>só se a faixa seguinte vier com 3 de 3</span></li>
+          <li><b>Chute não infla</b><span>3 de 3 no chute é 1 chance em 64</span></li>
+          <li><b>Pré-A1</b><span>para quem ainda não passa no A1</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8 · SEGURANÇA -->
+    <section class="slide" aria-label="Segurança e LGPD">
+      <div class="centro">
+        <p class="rotulo">// 07 · segurança e LGPD</p>
+        <h2 class="titulo-slide">Feito para <span class="script">criança também</span></h2>
+        <div class="grade-seg">
+          <div class="seg"><b>Senhas com scrypt</b><p>Sal por usuário e bloqueio de 15 minutos após 5 senhas erradas.</p></div>
+          <div class="seg"><b>Sessão protegida</b><p>Cookie httpOnly e SameSite=Strict; no banco fica só o hash do token.</p></div>
+          <div class="seg"><b>Entrada validada</b><p>Tudo passa por zod e o SQL é sempre parametrizado.</p></div>
+          <div class="seg"><b>Cada um vê o seu</b><p>Dado de outra pessoa responde 404, sem revelar que existe.</p></div>
+          <div class="seg"><b>Coleta mínima</b><p>Sem CPF, telefone ou foto; e-mail só opcional, para recuperar a senha.</p></div>
+          <div class="seg"><b>Menores</b><p>Cadastro com consentimento do responsável; nome completo nunca aparece para outros.</p></div>
+          <div class="seg"><b>Direitos do titular</b><p>Baixar todos os dados e excluir a conta na tela Conta.</p></div>
+          <div class="seg"><b>GitHub vigiando</b><p>Testes de segurança a cada envio, CodeQL e Dependabot.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · FIM -->
+    <section class="slide slide--fim" aria-label="Encerramento">
+      <div class="centro">
+        <p class="rotulo">// fim</p>
+        <h2 class="titulo-slide titulo-slide--grande">Idioma se aprende <span class="script">jogando</span>.</h2>
+        <ul class="tags tags--centro" aria-label="Tecnologias">
+          <li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li><li>Express</li><li>Socket.io</li><li>zod</li><li>Supabase</li><li>Render</li>
+        </ul>
+        <div class="capa__acoes capa__acoes--centro">
+          <a class="botao botao--neon" href="https://playoflanguage.com.br/" target="_blank" rel="noopener">Acessar o sistema ↗</a>
+          <a class="botao botao--vidro botao--wpp" href="https://wa.me/5511951093643?text=Ol%C3%A1%2C%20Raphaela%21%20Vi%20o%20sistema%20Play%20of%20Language%20no%20seu%20portf%C3%B3lio%20e%20quero%20conhecer%20mais%20ou%20desenvolver%20um%20sistema%20igual." target="_blank" rel="noopener">Quero um sistema assim</a>
+        </div>
+        <p class="nota">As telas desta apresentação foram recriadas com dados fictícios.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controles" aria-label="Navegação da apresentação">
+    <button type="button" class="controle" id="anterior" aria-label="Slide anterior">←</button>
+    <div class="pontos" id="pontos"></div>
+    <button type="button" class="controle" id="proximo" aria-label="Próximo slide">→</button>
+  </nav>
+  <div class="progresso" aria-hidden="true"><span id="progresso"></span></div>
+
+  <script src="../js/apresentacao.js" defer></script>
+</body>
+</html>
